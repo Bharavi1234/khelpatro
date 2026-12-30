@@ -1,0 +1,532 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — KhelPatro Sports Platform
+// ===============================================================
+//
+// Authority Source:
+//   User roles are loaded strictly from the existing Firestore profile
+//   document at /databases/$(database)/documents/users/$(request.auth.uid).
+//   Client-supplied role values are never trusted. Initial `super_admin`
+//   bootstrapping must be performed out-of-band via the Firebase Console
+//   or Admin SDK.
+//
+// Timestamps:
+//   Clients should use FieldValue.serverTimestamp() for `createdAt` and
+//   `updatedAt` fields so `isRecent()` checks succeed without clock skew.
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID)
+// Fields:
+//   - email: string (required, immutable, valid email, <= 254 chars) - PII
+//   - displayName: string (required, 1..100 chars)
+//   - role: string (required, enum: 'super_admin'|'editor'|'scorekeeper'|'user')
+//       * On create: must be 'user' (self-registration cannot escalate role)
+//       * On self-update: immutable
+//       * On super_admin update: mutable (along with updatedAt)
+//   - createdAt: timestamp (required, immutable, recent on create)
+//   - updatedAt: timestamp (required, recent on create/update)
+//
+// Collection: matches
+// Document ID: {matchId}
+// Fields:
+//   - sport: string (required, enum: 'cricket'|'football'|'volleyball')
+//   - status: string (required, enum: 'live'|'upcoming'|'completed')
+//   - tournamentId: string (required, ^[a-zA-Z0-9_-]{1,120}$)
+//   - tournamentName: string (required, 1..200 chars)
+//   - bsDate: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - isoDate: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - startTimeNpt: string (required, 1..20 chars)
+//   - venue: string (required, 1..200 chars)
+//   - homeTeam: map (required, bounded allowed keys, includes `name`)
+//   - awayTeam: map (required, bounded allowed keys, includes `name`)
+//   - broadcast: string (required, 0..120 chars)
+//   - summary: string (required, 0..1000 chars)
+//   - updatedAt: timestamp (required, recent on create/update)
+//   - scorecard: map (optional, <= 50 keys)
+//   - timeline: map (optional, <= 100 keys)
+//   - sets: map (optional, <= 50 keys)
+//
+// Collection: news
+// Document ID: {articleId}
+// Fields:
+//   - titleEn: string (required, 1..200 chars)
+//   - titleNe: string (required, 1..300 chars)
+//   - summaryEn: string (required, 0..1000 chars)
+//   - summaryNe: string (required, 0..1500 chars)
+//   - bodyEn: string (required, 1..25000 chars)
+//   - bodyNe: string (required, 1..40000 chars)
+//   - sport: string (required, enum: 'cricket'|'football'|'volleyball')
+//   - categoryLabel: string (required, 1..80 chars)
+//   - imageUrl: string (required, '' or valid http/https URL <= 1000 chars)
+//   - publisher: string (required, 1..120 chars)
+//   - publishedAt: string (required, 1..60 chars)
+//   - publishedAtIso: string (optional, ISO date/datetime, aligns with composite index)
+//   - bsDate: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - featured: bool (required)
+//   - published: bool (required; controls public read visibility)
+//   - updatedAt: timestamp (required, recent on create/update)
+//
+// Collection: tournaments
+// Document ID: {tournamentId}
+// Fields:
+//   - nameEn: string (required, 1..200 chars)
+//   - nameNe: string (required, 1..300 chars)
+//   - sport: string (required, enum: 'cricket'|'football'|'volleyball')
+//   - season: string (required, 1..40 chars)
+//   - popular: bool (required)
+//   - status: string (required, enum: 'ongoing'|'upcoming'|'completed')
+//   - updatedAt: timestamp (required, recent on create/update)
+//
+// Collection: categories
+// Document ID: {categoryId}
+// Fields:
+//   - slug: string (required, ^[a-z0-9-]{1,60}$)
+//   - nameEn: string (required, 1..100 chars)
+//   - nameNe: string (required, 1..150 chars)
+//   - color: string (required, hex color #RGB / #RRGGBB / #RRGGBBAA)
+//   - active: bool (required)
+//   - order: int (required, 0..1000)
+//
+// Collection: calendarEvents
+// Document ID: {eventId}
+// Fields:
+//   - titleEn: string (required, 1..200 chars)
+//   - titleNe: string (required, 1..300 chars)
+//   - bsDate: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - isoDate: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - sport: string (required, enum: 'cricket'|'football'|'volleyball'|'general')
+//   - matchId: string (required, ^[a-zA-Z0-9_-]{0,120}$)
+//   - isHoliday: bool (required)
+//   - note: string (required, 0..1000 chars)
+//   - updatedAt: timestamp (required, recent on create/update)
+//
+// Collection: notifications
+// Document ID: {notificationId}
+// Fields:
+//   - titleEn: string (required, 1..160 chars)
+//   - titleNe: string (required, 1..240 chars)
+//   - messageEn: string (required, 1..600 chars)
+//   - messageNe: string (required, 1..900 chars)
+//   - type: string (required, enum: 'match'|'news'|'alert')
+//   - link: string (required, '' or relative '/...' path or http/https URL <= 500 chars)
+//   - active: bool (required; controls public read visibility)
+//   - createdAt: timestamp (required, immutable, recent on create)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Authentication & RBAC Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasRole(allowedRoles) {
+      return isAuthenticated() &&
+             exists(userDocPath()) &&
+             ('role' in get(userDocPath()).data) &&
+             get(userDocPath()).data.role in allowedRoles;
+    }
+
+    function isSuperAdmin() {
+      return hasRole(['super_admin']);
+    }
+
+    function isContentManager() {
+      return hasRole(['super_admin', 'editor']);
+    }
+
+    function isMatchWriter() {
+      return hasRole(['super_admin', 'editor', 'scorekeeper']);
+    }
+
+    // ===============================================================
+    // Generic Field & Format Validation Helpers
+    // ===============================================================
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isStringInRange(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+             url.size() <= 1000 &&
+             url.matches('^https?://[^\\s]+$');
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string &&
+             (url == '' || isValidUrl(url));
+    }
+
+    function isValidSafeLink(link) {
+      return link is string &&
+             link.size() <= 500 &&
+             (link == '' ||
+              link.matches('^https?://[^\\s]+$') ||
+              link.matches('^/([^/].*)?$'));
+    }
+
+    // Format validation only (YYYY-MM-DD); logical calendar validation belongs in app/backend.
+    function isValidDateYmd(dateStr) {
+      return dateStr is string &&
+             dateStr.size() == 10 &&
+             dateStr.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidIsoDateOrDateTime(value) {
+      return value is string &&
+             value.size() >= 10 &&
+             value.size() <= 40 &&
+             value.matches('^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})?)?$');
+    }
+
+    function isValidIdSlug(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen &&
+             value.matches('^[a-zA-Z0-9_-]*$');
+    }
+
+    function isValidHexColor(color) {
+      return color is string &&
+             color.matches('^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+    }
+
+    function isRecent(time) {
+      return time is timestamp &&
+             time > request.time - duration.value(5, 'm') &&
+             time <= request.time;
+    }
+
+    function isValidSport(sport) {
+      return sport in ['cricket', 'football', 'volleyball'];
+    }
+
+    function isValidBoundedMap(mapData, maxKeys) {
+      return mapData is map && mapData.keys().size() <= maxKeys;
+    }
+
+    // ===============================================================
+    // Domain Validators (MUST be called on BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasRequiredFields(['email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+             hasOnlyAllowedFields(['email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+             isValidEmail(data.email) &&
+             isStringInRange(data.displayName, 1, 100) &&
+             data.role in ['super_admin', 'editor', 'scorekeeper', 'user'] &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidTeamMap(team) {
+      return team is map &&
+             'name' in team &&
+             team.keys().size() >= 1 &&
+             team.keys().size() <= 15 &&
+             team.keys().hasOnly([
+               'id', 'name', 'nameNe', 'shortCode', 'flag', 'color',
+               'score', 'scoreDisplay', 'subScore', 'overs', 'wickets', 'runs', 'logoUrl'
+             ]) &&
+             isStringInRange(team.name, 1, 120) &&
+             (!('id' in team) || isValidIdSlug(team.id, 1, 100)) &&
+             (!('nameNe' in team) || isStringInRange(team.nameNe, 0, 180)) &&
+             (!('shortCode' in team) || isStringInRange(team.shortCode, 1, 12)) &&
+             (!('flag' in team) || isStringInRange(team.flag, 0, 16)) &&
+             (!('color' in team) || isStringInRange(team.color, 0, 32)) &&
+             (!('score' in team) || (isStringInRange(team.score, 0, 50) || team.score is int || team.score is float)) &&
+             (!('scoreDisplay' in team) || isStringInRange(team.scoreDisplay, 0, 50)) &&
+             (!('subScore' in team) || isStringInRange(team.subScore, 0, 50)) &&
+             (!('overs' in team) || isStringInRange(team.overs, 0, 20)) &&
+             (!('wickets' in team) || (team.wickets is int && team.wickets >= 0 && team.wickets <= 20)) &&
+             (!('runs' in team) || (team.runs is int && team.runs >= 0 && team.runs <= 2000)) &&
+             (!('logoUrl' in team) || isValidOptionalUrl(team.logoUrl));
+    }
+
+    function isValidMatch(data) {
+      return hasRequiredFields([
+               'sport', 'status', 'tournamentId', 'tournamentName',
+               'bsDate', 'isoDate', 'startTimeNpt', 'venue',
+               'homeTeam', 'awayTeam', 'broadcast', 'summary', 'updatedAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'sport', 'status', 'tournamentId', 'tournamentName',
+               'bsDate', 'isoDate', 'startTimeNpt', 'venue',
+               'homeTeam', 'awayTeam', 'broadcast', 'summary', 'updatedAt',
+               'scorecard', 'timeline', 'sets'
+             ]) &&
+             isValidSport(data.sport) &&
+             data.status in ['live', 'upcoming', 'completed'] &&
+             isValidIdSlug(data.tournamentId, 1, 120) &&
+             isStringInRange(data.tournamentName, 1, 200) &&
+             isValidDateYmd(data.bsDate) &&
+             isValidDateYmd(data.isoDate) &&
+             isStringInRange(data.startTimeNpt, 1, 20) &&
+             isStringInRange(data.venue, 1, 200) &&
+             isValidTeamMap(data.homeTeam) &&
+             isValidTeamMap(data.awayTeam) &&
+             isStringInRange(data.broadcast, 0, 120) &&
+             isStringInRange(data.summary, 0, 1000) &&
+             data.updatedAt is timestamp &&
+             (!('scorecard' in data) || isValidBoundedMap(data.scorecard, 50)) &&
+             (!('timeline' in data) || isValidBoundedMap(data.timeline, 100)) &&
+             (!('sets' in data) || isValidBoundedMap(data.sets, 50));
+    }
+
+    function isValidNewsArticle(data) {
+      return hasRequiredFields([
+               'titleEn', 'titleNe', 'summaryEn', 'summaryNe',
+               'bodyEn', 'bodyNe', 'sport', 'categoryLabel',
+               'imageUrl', 'publisher', 'publishedAt', 'bsDate',
+               'featured', 'published', 'updatedAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'titleEn', 'titleNe', 'summaryEn', 'summaryNe',
+               'bodyEn', 'bodyNe', 'sport', 'categoryLabel',
+               'imageUrl', 'publisher', 'publishedAt', 'publishedAtIso',
+               'bsDate', 'featured', 'published', 'updatedAt'
+             ]) &&
+             isStringInRange(data.titleEn, 1, 200) &&
+             isStringInRange(data.titleNe, 1, 300) &&
+             isStringInRange(data.summaryEn, 0, 1000) &&
+             isStringInRange(data.summaryNe, 0, 1500) &&
+             isStringInRange(data.bodyEn, 1, 25000) &&
+             isStringInRange(data.bodyNe, 1, 40000) &&
+             isValidSport(data.sport) &&
+             isStringInRange(data.categoryLabel, 1, 80) &&
+             isValidOptionalUrl(data.imageUrl) &&
+             isStringInRange(data.publisher, 1, 120) &&
+             isStringInRange(data.publishedAt, 1, 60) &&
+             (!('publishedAtIso' in data) || isValidIsoDateOrDateTime(data.publishedAtIso)) &&
+             isValidDateYmd(data.bsDate) &&
+             data.featured is bool &&
+             data.published is bool &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidTournament(data) {
+      return hasRequiredFields([
+               'nameEn', 'nameNe', 'sport', 'season', 'popular', 'status', 'updatedAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'nameEn', 'nameNe', 'sport', 'season', 'popular', 'status', 'updatedAt'
+             ]) &&
+             isStringInRange(data.nameEn, 1, 200) &&
+             isStringInRange(data.nameNe, 1, 300) &&
+             isValidSport(data.sport) &&
+             isStringInRange(data.season, 1, 40) &&
+             data.popular is bool &&
+             data.status in ['ongoing', 'upcoming', 'completed'] &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return hasRequiredFields([
+               'slug', 'nameEn', 'nameNe', 'color', 'active', 'order'
+             ]) &&
+             hasOnlyAllowedFields([
+               'slug', 'nameEn', 'nameNe', 'color', 'active', 'order'
+             ]) &&
+             isStringInRange(data.slug, 1, 60) &&
+             data.slug.matches('^[a-z0-9-]+$') &&
+             isStringInRange(data.nameEn, 1, 100) &&
+             isStringInRange(data.nameNe, 1, 150) &&
+             isValidHexColor(data.color) &&
+             data.active is bool &&
+             data.order is int &&
+             data.order >= 0 &&
+             data.order <= 1000;
+    }
+
+    function isValidCalendarEvent(data) {
+      return hasRequiredFields([
+               'titleEn', 'titleNe', 'bsDate', 'isoDate',
+               'sport', 'matchId', 'isHoliday', 'note', 'updatedAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'titleEn', 'titleNe', 'bsDate', 'isoDate',
+               'sport', 'matchId', 'isHoliday', 'note', 'updatedAt'
+             ]) &&
+             isStringInRange(data.titleEn, 1, 200) &&
+             isStringInRange(data.titleNe, 1, 300) &&
+             isValidDateYmd(data.bsDate) &&
+             isValidDateYmd(data.isoDate) &&
+             data.sport in ['cricket', 'football', 'volleyball', 'general'] &&
+             isValidIdSlug(data.matchId, 0, 120) &&
+             data.isHoliday is bool &&
+             isStringInRange(data.note, 0, 1000) &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return hasRequiredFields([
+               'titleEn', 'titleNe', 'messageEn', 'messageNe',
+               'type', 'link', 'active', 'createdAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'titleEn', 'titleNe', 'messageEn', 'messageNe',
+               'type', 'link', 'active', 'createdAt'
+             ]) &&
+             isStringInRange(data.titleEn, 1, 160) &&
+             isStringInRange(data.titleNe, 1, 240) &&
+             isStringInRange(data.messageEn, 1, 600) &&
+             isStringInRange(data.messageNe, 1, 900) &&
+             data.type in ['match', 'news', 'alert'] &&
+             isValidSafeLink(data.link) &&
+             data.active is bool &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Users (contains PII: email)
+    // - Self or super_admin may read
+    // - Self-create only, forced role == 'user' (prevents privilege escalation)
+    // - Self-update: displayName & updatedAt only
+    // - super_admin update: role & updatedAt only
+    // - Delete: super_admin only
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isSuperAdmin();
+
+      allow create: if isOwner(uid) &&
+                       isValidUser(request.resource.data) &&
+                       request.resource.data.role == 'user' &&
+                       isRecent(request.resource.data.createdAt) &&
+                       isRecent(request.resource.data.updatedAt);
+
+      allow update: if isValidUser(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['email', 'createdAt']) &&
+                       isRecent(request.resource.data.updatedAt) &&
+                       (
+                         (isOwner(uid) &&
+                          request.resource.data.role == resource.data.role &&
+                          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt'])) ||
+                         (isSuperAdmin() &&
+                          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt']))
+                       );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // Matches (explicitly public read)
+    // - Create/update: super_admin, editor, scorekeeper
+    // - Delete: super_admin, editor
+    match /matches/{matchId} {
+      allow read: if true;
+
+      allow create, update: if isMatchWriter() &&
+                               isValidMatch(request.resource.data) &&
+                               isRecent(request.resource.data.updatedAt);
+
+      allow delete: if isContentManager();
+    }
+
+    // News articles
+    // - Public read ONLY when published == true (client queries must filter published == true)
+    // - super_admin & editor can read all drafts/published and write/delete
+    match /news/{articleId} {
+      allow read: if resource.data.published == true || isContentManager();
+
+      allow create, update: if isContentManager() &&
+                               isValidNewsArticle(request.resource.data) &&
+                               isRecent(request.resource.data.updatedAt);
+
+      allow delete: if isContentManager();
+    }
+
+    // Tournaments (explicitly public read)
+    // - Create/update/delete: super_admin, editor
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+
+      allow create, update: if isContentManager() &&
+                               isValidTournament(request.resource.data) &&
+                               isRecent(request.resource.data.updatedAt);
+
+      allow delete: if isContentManager();
+    }
+
+    // Categories (explicitly public read)
+    // - Create/update/delete: super_admin, editor
+    match /categories/{categoryId} {
+      allow read: if true;
+
+      allow create, update: if isContentManager() &&
+                               isValidCategory(request.resource.data);
+
+      allow delete: if isContentManager();
+    }
+
+    // Calendar events (explicitly public read)
+    // - Create/update: super_admin, editor, scorekeeper
+    // - Delete: super_admin, editor
+    match /calendarEvents/{eventId} {
+      allow read: if true;
+
+      allow create, update: if isMatchWriter() &&
+                               isValidCalendarEvent(request.resource.data) &&
+                               isRecent(request.resource.data.updatedAt);
+
+      allow delete: if isContentManager();
+    }
+
+    // Notifications
+    // - Public read ONLY when active == true (client queries must filter active == true)
+    // - super_admin & editor can read all and write/delete
+    match /notifications/{notificationId} {
+      allow read: if resource.data.active == true || isContentManager();
+
+      allow create: if isContentManager() &&
+                       isValidNotification(request.resource.data) &&
+                       isRecent(request.resource.data.createdAt);
+
+      allow update: if isContentManager() &&
+                       isValidNotification(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']);
+
+      allow delete: if isContentManager();
+    }
+
+    // Default deny all other collections, documents, and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --kp-blue: #0752c7;
+    --kp-navy: #101d3b;
+    --kp-red: #e33437;
+    --kp-bg: #f5f7fc;
+    --kp-card: #ffffff;
+    --kp-border: #e2e7f0;
+    --kp-muted: #788398;
+  }
+
+  html {
+    font-family: 'Noto Sans Devanagari', Inter, system-ui, -apple-system, sans-serif;
+    background-color: var(--kp-bg);
+    color: var(--kp-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+.kp-banner-pattern {
+  background-color: #0752c7;
+  background-image:
+    radial-gradient(circle at 88% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 12% 95%, rgba(227, 52, 55, 0.22) 0%, transparent 42%),
+    linear-gradient(125deg, #0752c7 0%, #0945a8 60%, #101d3b 100%);
+}
