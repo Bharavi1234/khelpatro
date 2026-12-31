@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Briefcase, Check, Copy, Handshake, Mail, Megaphone } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const INQUIRY_TYPES = [
   {
@@ -47,38 +48,80 @@ export const Contact: React.FC = () => {
             </h2>
             <p className="max-w-lg text-[15px] leading-relaxed text-[#55606E]">
               For business inquiries, sponsorships, partnerships and collaborations, reach out
-              directly by email.
+              directly by email or WhatsApp.
             </p>
 
-            <div className="pt-2 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#75808E]">
-                Official Email
+            <div className="space-y-5 pt-2">
+              {/* Email */}
+              <div className="space-y-2.5">
+                <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#75808E]">
+                  Official Email
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={BRAND_CONFIG.gmailComposeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#003893] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#002A70]"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {BRAND_CONFIG.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex h-[44px] items-center gap-1.5 rounded-md border border-[#CBD2DA] bg-white px-4 text-xs font-bold uppercase tracking-[0.06em] text-[#141C24] transition-colors hover:border-[#128487] hover:text-[#128487]"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#128487]" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="text-xs text-[#75808E]">
+                  If Gmail doesn&apos;t open, email us at{' '}
+                  <a
+                    href={`mailto:${BRAND_CONFIG.email}`}
+                    className="font-semibold text-[#003893] underline decoration-[#003893]/30 underline-offset-2 hover:decoration-[#003893]"
+                  >
+                    {BRAND_CONFIG.email}
+                  </a>
+                  .
+                </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href={`mailto:${BRAND_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#003893] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#002A70]"
-                >
-                  <Mail className="h-4 w-4" />
-                  {BRAND_CONFIG.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex h-[44px] items-center gap-1.5 rounded-md border border-[#CBD2DA] bg-white px-4 text-xs font-bold uppercase tracking-[0.06em] text-[#141C24] transition-colors hover:border-[#128487] hover:text-[#128487]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#128487]" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
+
+              {/* WhatsApp */}
+              <div className="space-y-2.5">
+                <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#75808E]">
+                  WhatsApp
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={BRAND_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#128487] px-5 py-3 text-sm font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#0E6B6E]"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    CONTACT US ON WHATSAPP
+                  </a>
+                  <a
+                    href={BRAND_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#141C24] underline decoration-[#CBD2DA] underline-offset-2 hover:text-[#128487] hover:decoration-[#128487]"
+                  >
+                    {BRAND_CONFIG.whatsappNumberDisplay}
+                  </a>
+                </div>
               </div>
             </div>
           </div>

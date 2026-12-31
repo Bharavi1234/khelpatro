@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { YOUTUBE_CONFIG } from '../config/youtube';
 import { NepalFlag } from './NepalFlag';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const FOOTER_LINKS = [
   { href: '/#home', label: 'Home' },
@@ -45,13 +46,26 @@ export const Footer: React.FC = () => {
               Nepali sports YouTube channel founded by {BRAND_CONFIG.founder}. Representing
               every true sports fan.
             </p>
-            <a
-              href={`mailto:${BRAND_CONFIG.email}`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#141C24] hover:text-[#003893]"
-            >
-              <Mail className="h-4 w-4 text-[#128487]" />
-              {BRAND_CONFIG.email}
-            </a>
+            <div className="space-y-1.5">
+              <a
+                href={BRAND_CONFIG.gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#141C24] hover:text-[#003893]"
+              >
+                <Mail className="h-4 w-4 text-[#128487]" />
+                {BRAND_CONFIG.email}
+              </a>
+              <a
+                href={BRAND_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#141C24] hover:text-[#128487]"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#128487]" />
+                {BRAND_CONFIG.whatsappNumberDisplay}
+              </a>
+            </div>
           </div>
 
           {/* Navigation */}

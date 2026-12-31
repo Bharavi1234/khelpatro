@@ -43,6 +43,10 @@ export const BRAND_CONFIG = {
   shortDescription: 'KHEL KO KURA IS A YOUTUBE CHANNEL BASED ON NEPALI SPORTS.',
   philosophy: 'Just like I am representing every true sports fan.',
   email: 'contactkhelkokura@gmail.com',
+  whatsappNumber: '+9779818341175',
+  whatsappNumberDisplay: '+977 9818341175',
+  whatsappUrl: 'https://wa.me/9779818341175',
+  gmailComposeUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=contactkhelkokura@gmail.com',
 
   /**
    * Verified Kamaucha Nepali creator support page for Khel Ko Kura (@kaji_ji).
@@ -53,7 +57,7 @@ export const BRAND_CONFIG = {
   /**
    * Official photograph of Sagar Basnet (creator & founder).
    */
-  creatorPortraitUrl: '/brand/sagar-basnet.jpg',
+  creatorPortraitUrl: '/brand/profilepic.jpg',
   aboutImageUrl: '/images/cricket-hero.jpg',
 
   socialLinks: [

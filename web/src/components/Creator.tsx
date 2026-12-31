@@ -22,7 +22,7 @@ export const Creator: React.FC = () => {
                   src={BRAND_CONFIG.creatorPortraitUrl}
                   alt={`${BRAND_CONFIG.founder}, creator of ${BRAND_CONFIG.displayName}`}
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover object-top"
+                  className="aspect-[4/5] w-full object-cover object-[center_18%]"
                 />
               ) : (
                 <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-gradient-to-b from-[#F3FBFB] to-white p-8 text-center">

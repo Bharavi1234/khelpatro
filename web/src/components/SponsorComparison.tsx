@@ -64,7 +64,9 @@ export const SponsorComparison: React.FC = () => {
 
             <div className="mt-auto pt-7">
               <a
-                href={`mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(placement.subject)}`}
+                href={`${BRAND_CONFIG.gmailComposeUrl}&su=${encodeURIComponent(placement.subject)}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors ${
                   isOpening
                     ? 'bg-[#128487] hover:bg-[#0E6B6E]'
