@@ -71,9 +71,9 @@ export const HomePage: React.FC = () => {
               <h3 className="font-display text-lg uppercase tracking-tight text-[#F8FAFC]">
                 Interested in sponsoring us?
               </h3>
-              <div className="mt-2 flex flex-col gap-1 text-sm text-[#D8E3F6] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#087F8C]" />
+              <div className="mt-2 flex flex-col gap-1.5 text-sm text-[#D8E3F6] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1">
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-[#79D4E2]" />
                   <a
                     href={BRAND_CONFIG.gmailComposeUrl}
                     target="_blank"
@@ -83,8 +83,8 @@ export const HomePage: React.FC = () => {
                     {BRAND_CONFIG.email}
                   </a>
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#087F8C]" />
+                <span className="inline-flex items-center gap-2">
+                  <WhatsAppIcon className="h-4 w-4 text-[#79D4E2]" />
                   <a
                     href={BRAND_CONFIG.whatsappUrl}
                     target="_blank"
@@ -101,7 +101,7 @@ export const HomePage: React.FC = () => {
                 href={`${BRAND_CONFIG.gmailComposeUrl}&su=${encodeURIComponent('Sponsorship Inquiry - Khel Ko Kura')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#087F8C] px-6 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1499A8]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1E3A6D] border border-[#5B7FC7]/40 px-6 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2A4E8A]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Contact Us

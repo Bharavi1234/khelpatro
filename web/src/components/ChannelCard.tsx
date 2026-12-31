@@ -21,7 +21,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
         <div
           className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border ${
             isPrimary
-              ? 'border-[#087F8C] bg-[#087F8C] p-1.5 shadow-sm'
+              ? 'border-[#CBD5E1] bg-[#F8FAFC] p-1.5 shadow-sm'
               : 'border-[#263754] bg-[#13233F] shadow-sm'
           }`}
         >
