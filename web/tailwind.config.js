@@ -1,34 +1,52 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        kkk: {
-          teal: '#128487',
-          'teal-dark': '#0E6B6E',
-          'teal-soft': '#ECF6F6',
+        brand: {
+          navy: '#0B1528',
+          'navy-elevated': '#13233F',
+          'navy-deep': '#071020',
+          turquoise: '#087F8C',
+          'turquoise-bright': '#1499A8',
+          crimson: '#C81E3A',
+          'crimson-dark': '#B6092F',
         },
-        nepal: {
-          crimson: '#DC143C',
-          'crimson-dark': '#B81031',
-          blue: '#003893',
-          'blue-dark': '#002A70',
+        surface: {
+          light: '#ECEEF2',
+          'light-alt': '#E2E8F0',
+          card: '#F8FAFC',
+          white: '#FFFFFF',
         },
         ink: {
-          DEFAULT: '#141C24',
-          muted: '#55606E',
-          subtle: '#75808E',
+          DEFAULT: '#0B1528',
+          muted: '#3E494A',
+          subtle: '#64748B',
+          light: '#D8E3F6',
+        },
+        kkk: {
+          teal: '#087F8C',
+          'teal-dark': '#00646F',
+          'teal-soft': '#EFFDFF',
+        },
+        nepal: {
+          crimson: '#C81E3A',
+          'crimson-dark': '#B6092F',
+          blue: '#102347',
+          'blue-dark': '#0B1528',
         },
         paper: {
           DEFAULT: '#FFFFFF',
-          soft: '#F6F7F9',
-          line: '#E3E7EC',
+          soft: '#F4F6F9',
+          line: '#D6DFEB',
         },
       },
       fontFamily: {
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        display: ['Alatsi', 'Instrument Sans', 'system-ui', 'sans-serif'],
+        headline: ['Alatsi', 'Instrument Sans', 'system-ui', 'sans-serif'],
+        sans: ['Instrument Sans', 'system-ui', 'sans-serif'],
+        label: ['"Spline Sans Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },

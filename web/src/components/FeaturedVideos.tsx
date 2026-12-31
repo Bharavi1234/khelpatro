@@ -41,17 +41,17 @@ export const FeaturedVideos: React.FC = () => {
   const gridVideos = feed.popularStreams.slice(0, 8);
 
   return (
-    <section id="popular-streams" className="bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="popular-streams" className="bg-warm-textured border-b border-[#CBD5E1] py-20">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#128487]">
-              Official Channel · {YOUTUBE_CONFIG.CHANNEL_HANDLE}
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
+              Official Channel &bull; {YOUTUBE_CONFIG.CHANNEL_HANDLE}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#141C24] sm:text-[38px]">
+            <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px] sm:leading-[1.05]">
               Popular Streams
             </h2>
-            <p className="mt-2 max-w-xl text-[15px] text-[#55606E]">
+            <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-[#3E494A]">
               Watch cricket discussions, match-day watchalongs, and popular streams directly
               from Khel Ko Kura on YouTube.
             </p>
@@ -61,18 +61,17 @@ export const FeaturedVideos: React.FC = () => {
             href={CHANNEL_LIVE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#128487] px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0E6B6E]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#087F8C] px-6 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1499A8]"
           >
             View All Streams
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
 
-        {/* Real Active Live Stream (only shown when YouTube API confirms a live broadcast) */}
         {feed.liveStream && (
-          <div className="mt-8 overflow-hidden rounded-xl border border-[#DC143C]/40 bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E1] bg-[#FFF5F6] px-5 py-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#DC143C]">
+          <div className="mt-8 overflow-hidden rounded-lg border border-[#C81E3A]/40 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CBD5E1] bg-[#FFF8F7] px-5 py-3">
+              <div className="inline-flex items-center gap-2 font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C81E3A]">
                 <Radio className="h-4 w-4" />
                 <span>Live Now on {YOUTUBE_CONFIG.CHANNEL_HANDLE}</span>
               </div>
@@ -80,7 +79,7 @@ export const FeaturedVideos: React.FC = () => {
                 href={getVideoWatchUrl(feed.liveStream.videoId)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#141C24] hover:text-[#DC143C]"
+                className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-[#0B1528] hover:text-[#C81E3A]"
               >
                 Watch on YouTube
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -99,22 +98,20 @@ export const FeaturedVideos: React.FC = () => {
           </div>
         )}
 
-        {/* Loading skeleton */}
         {loading && (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="overflow-hidden rounded-xl border border-[#E5E5E1] bg-white">
-                <div className="aspect-video animate-pulse bg-[#EFEFED]" />
-                <div className="p-4 space-y-2">
-                  <div className="h-4 w-4/5 animate-pulse rounded bg-[#EFEFED]" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-[#EFEFED]" />
+              <div key={i} className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#F8FAFC]">
+                <div className="aspect-video animate-pulse bg-[#DCE2EC]" />
+                <div className="space-y-2 p-4">
+                  <div className="h-4 w-4/5 animate-pulse rounded bg-[#DCE2EC]" />
+                  <div className="h-3 w-1/2 animate-pulse rounded bg-[#DCE2EC]" />
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* Mode 1: Real YouTube Data API v3 Grid (8 most popular videos ranked by actual view count, 2x4 grid on desktop) */}
         {!loading && hasApiVideos && (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {gridVideos.map((video) => (
@@ -123,9 +120,9 @@ export const FeaturedVideos: React.FC = () => {
                 href={getVideoWatchUrl(video.id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E1] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#128487]/50 hover:shadow-[0_12px_28px_rgba(20,28,36,0.08)]"
+                className="group flex flex-col overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#087F8C]/50 hover:shadow-[0_12px_28px_rgba(11,21,40,0.10)]"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#141C24]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0B1528]">
                   <img
                     src={video.thumbnailUrl}
                     alt={video.title}
@@ -133,24 +130,24 @@ export const FeaturedVideos: React.FC = () => {
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/30">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DC143C] text-white shadow-md transition-transform group-hover:scale-110">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#C81E3A] text-white shadow-md transition-transform group-hover:scale-110">
                       <Play className="ml-0.5 h-5 w-5 fill-current" />
                     </span>
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  <h3 className="line-clamp-2 font-display text-sm font-bold leading-snug text-[#141C24] group-hover:text-[#128487]">
+                  <h3 className="line-clamp-2 font-display text-[15px] leading-snug text-[#0B1528] group-hover:text-[#087F8C]">
                     {video.title}
                   </h3>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-xs text-[#75808E]">
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 font-sans text-xs text-[#64748B]">
                     <span className="truncate">
                       {typeof video.viewCount === 'number'
                         ? `${formatViewCount(video.viewCount)} views`
                         : ''}
-                      {typeof video.viewCount === 'number' && video.publishedAt ? ' · ' : ''}
+                      {typeof video.viewCount === 'number' && video.publishedAt ? ' • ' : ''}
                       {formatPublishDate(video.publishedAt)}
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#128487]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#087F8C]" />
                   </div>
                 </div>
               </a>
@@ -158,18 +155,13 @@ export const FeaturedVideos: React.FC = () => {
           </div>
         )}
 
-        {/* Mode 2: Official YouTube Uploads Playlist Embed (100% genuine @Khelkokura content, zero fake thumbnails) */}
         {!loading && !hasApiVideos && (
           <div className="mt-10 space-y-6">
-            <div className="overflow-hidden rounded-xl border border-[#E5E5E1] bg-white shadow-[0_8px_24px_rgba(20,28,36,0.04)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E1] bg-[#FAF9F7] px-5 py-3">
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-[#141C24]">
-                  <img
-                    src="/brand/kkk-mark-teal.png"
-                    alt="Khel Ko Kura"
-                    className="h-5 w-auto"
-                  />
-                  <span>
+            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#0B1528] shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263754] bg-[#13233F] px-5 py-3.5">
+                <div className="flex items-center gap-3 text-[#F8FAFC]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C81E3A]" />
+                  <span className="font-label text-[11px] font-semibold uppercase tracking-[0.08em]">
                     Official Uploads &amp; Streams — {YOUTUBE_CONFIG.CHANNEL_NAME} ({YOUTUBE_CONFIG.CHANNEL_HANDLE})
                   </span>
                 </div>
@@ -177,13 +169,13 @@ export const FeaturedVideos: React.FC = () => {
                   href={YOUTUBE_CONFIG.CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#003893] hover:underline"
+                  className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-[#79D4E2] hover:underline"
                 >
                   Open on YouTube
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-              <div className="relative z-0 isolate aspect-video w-full overflow-hidden bg-[#141C24]">
+              <div className="relative z-0 isolate aspect-video w-full overflow-hidden bg-[#071020]">
                 <iframe
                   src={getUploadsPlaylistEmbedUrl()}
                   title="Khel Ko Kura Official YouTube Streams and Uploads"
@@ -218,15 +210,15 @@ export const FeaturedVideos: React.FC = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-[#E5E5E1] bg-[#FAF9F7] px-5 py-4 transition-all hover:border-[#128487] hover:bg-white"
+                  className="group flex items-center justify-between rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-5 py-4 transition-all hover:border-[#087F8C] hover:bg-white"
                 >
                   <div>
-                    <div className="font-display text-sm font-bold text-[#141C24] group-hover:text-[#128487]">
+                    <div className="font-display text-sm uppercase tracking-tight text-[#0B1528] group-hover:text-[#087F8C]">
                       {item.title}
                     </div>
-                    <div className="mt-0.5 text-xs text-[#55606E]">{item.desc}</div>
+                    <div className="mt-0.5 font-sans text-xs text-[#3E494A]">{item.desc}</div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#128487]" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#087F8C]" />
                 </a>
               ))}
             </div>

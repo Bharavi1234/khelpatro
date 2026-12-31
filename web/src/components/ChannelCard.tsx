@@ -11,19 +11,18 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
 
   return (
     <article
-      className={`flex h-full flex-col rounded-lg border p-6 transition-colors ${
+      className={`flex h-full flex-col rounded-lg border p-6 shadow-sm transition-colors ${
         isPrimary
-          ? 'border-[#128487]/50 bg-[#F3FBFB]'
-          : 'border-[#E3E7EC] bg-white hover:border-[#128487]/40'
+          ? 'border-2 border-[#087F8C] bg-[#F8FAFC]'
+          : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#087F8C]/50'
       }`}
     >
       <div className="flex items-start gap-4">
-        {/* Channel Logo / Profile Image */}
         <div
-          className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border ${
+          className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border ${
             isPrimary
-              ? 'border-[#128487]/35 bg-white p-2.5 shadow-sm'
-              : 'border-[#E3E7EC] bg-[#F6F7F9] shadow-sm'
+              ? 'border-[#CBD5E1] bg-white p-1.5 shadow-sm'
+              : 'border-[#CBD5E1] bg-[#ECEEF2] shadow-sm'
           }`}
         >
           {channel.logoUrl ? (
@@ -34,7 +33,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
               className={`h-full w-full ${isPrimary ? 'object-contain' : 'object-cover object-top'}`}
             />
           ) : (
-            <span className="font-display text-lg font-extrabold text-[#128487]">
+            <span className="font-display text-lg text-[#087F8C]">
               {channel.name
                 .split(' ')
                 .map((w) => w[0])
@@ -47,30 +46,28 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-lg font-extrabold text-[#141C24]">
-              {channel.name}
-            </h3>
+            <h3 className="font-display text-xl text-[#0B1528]">{channel.name}</h3>
             {isPrimary && (
-              <span className="rounded bg-[#128487] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+              <span className="rounded-sm bg-[#087F8C]/10 px-2 py-0.5 font-label text-[10px] font-semibold uppercase tracking-[0.08em] text-[#087F8C]">
                 Main
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs font-semibold text-[#128487]">{channel.handle}</p>
+          <p className="mt-0.5 font-sans text-sm text-[#087F8C]">{channel.handle}</p>
         </div>
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-[#55606E]">{channel.description}</p>
+      <p className="mt-4 font-sans text-sm leading-relaxed text-[#3E494A]">{channel.description}</p>
 
       <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
         <a
           href={channel.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
             isPrimary
-              ? 'bg-[#DC143C] text-white hover:bg-[#B81031]'
-              : 'bg-[#003893] text-white hover:bg-[#002A70]'
+              ? 'bg-[#C81E3A] text-white hover:bg-[#D92D45]'
+              : 'bg-[#102347] text-white hover:bg-[#1E3054]'
           }`}
         >
           <Play className="h-3 w-3 fill-current" />
@@ -81,7 +78,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
           href={channel.subscribeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center rounded-md border border-[#CBD2DA] bg-white px-3.5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-[#141C24] transition-colors hover:border-[#128487] hover:text-[#128487]"
+          className="inline-flex items-center rounded-full border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0B1528] transition-colors hover:border-[#087F8C] hover:text-[#087F8C]"
         >
           Subscribe
         </a>

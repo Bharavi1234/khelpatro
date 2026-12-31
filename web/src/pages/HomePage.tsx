@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ExternalLink, Heart, Mail } from 'lucide-react';
 import { Hero } from '../components/Hero';
 import { FeaturedVideos } from '../components/FeaturedVideos';
@@ -8,29 +8,25 @@ import { ChannelCard } from '../components/ChannelCard';
 import { SponsorComparison } from '../components/SponsorComparison';
 import { ACTIVE_CHANNELS } from '../config/channels';
 import { BRAND_CONFIG } from '../config/brand';
-import { NepalFlag } from '../components/NepalFlag';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 export const HomePage: React.FC = () => {
   return (
     <>
-      {/* 1. TWO-COLUMN HERO (Left: brand message + 3 CTAs, Right: large circular logo) */}
       <Hero />
 
-      {/* 2. POPULAR STREAMS (directly below hero) */}
       <FeaturedVideos />
 
-      {/* 3. MORE FROM SAGAR BASNET */}
-      <section id="channels" className="kkk-bg-mist border-y border-[#E5E5E1] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section id="channels" className="bg-blue-grey-textured border-b border-[#CBD5E1] py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#128487]">
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
               Official Network
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#141C24] sm:text-[38px]">
+            <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px] sm:leading-[1.05]">
               More From Sagar Basnet
             </h2>
-            <p className="mt-2 text-[15px] text-[#55606E]">
+            <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-[#3E494A]">
               Explore verified YouTube channels from Sagar Basnet covering Nepali sports,
               discussions, and behind-the-scenes vlogs.
             </p>
@@ -44,23 +40,23 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3b. MEET SAGAR BASNET */}
-      <Creator />
+      <section id="journey" className="bg-navy-journey border-b border-[#263754] py-20 text-[#F8FAFC]">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-20 px-5 sm:px-6">
+          <Creator />
+          <Milestones />
+        </div>
+      </section>
 
-      {/* 4. OUR JOURNEY (25K, 50K, special 100K Coming Soon ❤️) */}
-      <Milestones />
-
-      {/* 5. PARTNER WITH KHEL KO KURA (Opening & Mid-Video Sponsorships) */}
-      <section id="sponsor" className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section id="sponsor" className="bg-warm-textured border-b border-[#CBD5E1] py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#003893]">
-              Sponsor Us
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
+              Brand Collaborations
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#141C24] sm:text-[38px]">
+            <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px] sm:leading-[1.05]">
               Partner With Khel Ko Kura
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#55606E]">
+            <p className="mt-3 font-sans text-base leading-relaxed text-[#3E494A]">
               Businesses can promote their products and services through dedicated sponsored
               placements inside Khel Ko Kura videos.
             </p>
@@ -70,30 +66,30 @@ export const HomePage: React.FC = () => {
             <SponsorComparison />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-[#E5E5E1] bg-[#FAF9F7] px-6 py-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-6 py-5 shadow-sm">
             <div>
-              <h3 className="font-display text-base font-extrabold text-[#141C24]">
+              <h3 className="font-display text-lg uppercase tracking-tight text-[#0B1528]">
                 Interested in sponsoring us?
               </h3>
-              <div className="mt-1.5 flex flex-col gap-1 text-sm text-[#55606E] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
+              <div className="mt-2 flex flex-col gap-1 text-sm text-[#3E494A] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#128487]" />
+                  <Mail className="h-3.5 w-3.5 text-[#087F8C]" />
                   <a
                     href={BRAND_CONFIG.gmailComposeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#003893] hover:underline"
+                    className="font-semibold text-[#102347] hover:underline"
                   >
                     {BRAND_CONFIG.email}
                   </a>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#128487]" />
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#087F8C]" />
                   <a
                     href={BRAND_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#141C24] hover:text-[#128487] hover:underline"
+                    className="font-semibold text-[#0B1528] hover:text-[#087F8C] hover:underline"
                   >
                     {BRAND_CONFIG.whatsappNumberDisplay}
                   </a>
@@ -105,7 +101,7 @@ export const HomePage: React.FC = () => {
                 href={`${BRAND_CONFIG.gmailComposeUrl}&su=${encodeURIComponent('Sponsorship Inquiry - Khel Ko Kura')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#003893] px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#002A70]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#102347] px-6 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1E3054]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Contact Us
@@ -114,7 +110,7 @@ export const HomePage: React.FC = () => {
                 href={BRAND_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#128487] px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0E6B6E]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#087F8C] px-6 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1499A8]"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 CONTACT US ON WHATSAPP
@@ -124,37 +120,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. SUPPORT KHEL KO KURA ❤️ */}
-      <section id="support" className="kkk-bg-mist border-t border-[#E5E5E1] py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
-          <div className="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#128487]">
-            <NepalFlag className="h-4 w-auto" />
-            <span>Support Us</span>
-          </div>
-          <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-[#141C24] sm:text-4xl">
-            Support Khel Ko Kura ❤️
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#55606E]">
-            Enjoy our content? Support Khel Ko Kura and help us continue bringing sports closer
-            to every Nepali sports fan.
-          </p>
+      <section id="support" className="bg-blue-grey-textured py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+          <div className="overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] shadow-sm">
+            <div className="h-1.5 w-full bg-tricolor-hairline" />
+            <div className="flex flex-col items-center gap-5 p-10 text-center md:p-14">
+              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
+                Support Us
+              </span>
+              <h2 className="font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px]">
+                Support Khel Ko Kura
+              </h2>
+              <p className="max-w-2xl font-sans text-base leading-relaxed text-[#3E494A]">
+                Enjoy our content? Support Khel Ko Kura and help us continue bringing sports closer
+                to every Nepali sports fan.
+              </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={BRAND_CONFIG.kamauchaSupportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#DC143C] px-7 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#B81031]"
-            >
-              <Heart className="h-4 w-4" />
-              Support Us With Kamaucha Nepali
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
+              <div className="mt-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a
+                  href={BRAND_CONFIG.kamauchaSupportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C81E3A] px-7 py-3.5 font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#D92D45]"
+                >
+                  <Heart className="h-4 w-4" />
+                  Support Us With Kamaucha Nepali
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
 
-          <p className="mt-10 font-display text-sm font-extrabold uppercase tracking-[0.16em] text-[#003893]">
-            Just like I am representing every true sports fan ❤️
-          </p>
+              <p className="mt-4 font-label text-[12px] font-semibold uppercase tracking-[0.14em] text-[#102347]">
+                Just like I am representing every true sports fan <span className="text-[#C81E3A]">❤</span>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </>

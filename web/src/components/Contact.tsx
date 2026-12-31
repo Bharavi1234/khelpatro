@@ -35,26 +35,24 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-22 lg:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contact" className="bg-[#F8FAFC] py-20">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Contact Details */}
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#128487]">
+          <div className="space-y-5 lg:col-span-6">
+            <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
               Business &amp; Collaborations
             </p>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141C24] sm:text-[38px]">
+            <h2 className="font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px] sm:leading-[1.05]">
               Let&apos;s Work Together.
             </h2>
-            <p className="max-w-lg text-[15px] leading-relaxed text-[#55606E]">
+            <p className="max-w-lg font-sans text-base leading-relaxed text-[#3E494A]">
               For business inquiries, sponsorships, partnerships and collaborations, reach out
               directly by email or WhatsApp.
             </p>
 
             <div className="space-y-5 pt-2">
-              {/* Email */}
               <div className="space-y-2.5">
-                <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#75808E]">
+                <div className="font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                   Official Email
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -62,7 +60,7 @@ export const Contact: React.FC = () => {
                     href={BRAND_CONFIG.gmailComposeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#003893] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#002A70]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#102347] px-5 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1E3054]"
                   >
                     <Mail className="h-4 w-4" />
                     {BRAND_CONFIG.email}
@@ -70,12 +68,12 @@ export const Contact: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex h-[44px] items-center gap-1.5 rounded-md border border-[#CBD2DA] bg-white px-4 text-xs font-bold uppercase tracking-[0.06em] text-[#141C24] transition-colors hover:border-[#128487] hover:text-[#128487]"
+                    className="inline-flex h-[44px] items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0B1528] transition-colors hover:border-[#087F8C] hover:text-[#087F8C]"
                     aria-label="Copy email address"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#128487]" />
+                        <Check className="h-3.5 w-3.5 text-[#087F8C]" />
                         Copied
                       </>
                     ) : (
@@ -86,11 +84,11 @@ export const Contact: React.FC = () => {
                     )}
                   </button>
                 </div>
-                <p className="text-xs text-[#75808E]">
+                <p className="font-sans text-xs text-[#64748B]">
                   If Gmail doesn&apos;t open, email us at{' '}
                   <a
                     href={`mailto:${BRAND_CONFIG.email}`}
-                    className="font-semibold text-[#003893] underline decoration-[#003893]/30 underline-offset-2 hover:decoration-[#003893]"
+                    className="font-semibold text-[#102347] underline decoration-[#102347]/30 underline-offset-2 hover:decoration-[#102347]"
                   >
                     {BRAND_CONFIG.email}
                   </a>
@@ -98,9 +96,8 @@ export const Contact: React.FC = () => {
                 </p>
               </div>
 
-              {/* WhatsApp */}
               <div className="space-y-2.5">
-                <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#75808E]">
+                <div className="font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                   WhatsApp
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -108,7 +105,7 @@ export const Contact: React.FC = () => {
                     href={BRAND_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#128487] px-5 py-3 text-sm font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#0E6B6E]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#087F8C] px-5 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1499A8]"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     CONTACT US ON WHATSAPP
@@ -117,7 +114,7 @@ export const Contact: React.FC = () => {
                     href={BRAND_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-[#141C24] underline decoration-[#CBD2DA] underline-offset-2 hover:text-[#128487] hover:decoration-[#128487]"
+                    className="font-sans text-sm font-semibold text-[#0B1528] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#087F8C] hover:decoration-[#087F8C]"
                   >
                     {BRAND_CONFIG.whatsappNumberDisplay}
                   </a>
@@ -126,16 +123,15 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Clean Rectangular Inquiry Rows */}
-          <div className="lg:col-span-6 divide-y divide-[#E3E7EC] rounded-lg border border-[#E3E7EC] bg-[#F6F7F9]">
+          <div className="divide-y divide-[#D6DFEB] rounded-lg border border-[#CBD5E1] bg-[#ECEEF2] lg:col-span-6">
             {INQUIRY_TYPES.map(({ icon: Icon, title, description }) => (
               <div key={title} className="flex items-start gap-4 p-5 sm:p-6">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E3E7EC] bg-white text-[#128487]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#CBD5E1] bg-white text-[#087F8C]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#141C24]">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#55606E]">{description}</p>
+                  <h3 className="font-display text-base text-[#0B1528]">{title}</h3>
+                  <p className="mt-1 font-sans text-sm leading-relaxed text-[#3E494A]">{description}</p>
                 </div>
               </div>
             ))}

@@ -7,41 +7,41 @@ import { BRAND_CONFIG } from '../config/brand';
 
 export const ChannelsPage: React.FC = () => {
   return (
-    <div className="kkk-bg-page min-h-[75vh]">
-      <div className="border-b border-[#E3E7EC] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#128487]">
+    <div className="bg-[#ECEEF2] min-h-[75vh]">
+      <div className="bg-blue-grey-textured border-b border-[#CBD5E1] py-14 sm:py-16">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
             More From {BRAND_CONFIG.founder}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[#141C24] sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl uppercase tracking-tight text-[#0B1528] sm:text-5xl">
             Official YouTube Channels
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#55606E]">
+          <p className="mt-3 max-w-2xl font-sans text-base text-[#3E494A]">
             Explore Khel Ko Kura and Sagar Basnet&apos;s verified creator channels. Only confirmed
             YouTube channels are listed here.
           </p>
         </div>
       </div>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <section className="mx-auto max-w-[1200px] px-5 py-14 sm:px-6 sm:py-20">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ACTIVE_CHANNELS.map((channel) => (
             <ChannelCard key={channel.id} channel={channel} />
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E3E7EC] bg-[#F6FAFA] px-6 py-5">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-6 py-5 shadow-sm">
           <div>
-            <h2 className="font-display text-base font-extrabold text-[#141C24]">
+            <h2 className="font-display text-lg uppercase text-[#0B1528]">
               Ready to watch the latest content?
             </h2>
-            <p className="mt-0.5 text-sm text-[#55606E]">
+            <p className="mt-0.5 font-sans text-sm text-[#3E494A]">
               Head to the Streams page for the official Khel Ko Kura uploads playlist.
             </p>
           </div>
           <Link
             to="/streams"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#128487] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white hover:bg-[#0E6B6E]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#087F8C] px-5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#1499A8]"
           >
             Watch Streams
             <ArrowRight className="h-3.5 w-3.5" />
