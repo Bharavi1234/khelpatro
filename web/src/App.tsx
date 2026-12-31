@@ -1,29 +1,47 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { FeaturedVideos } from './components/FeaturedVideos';
-import { Creator } from './components/Creator';
-import { Milestones } from './components/Milestones';
-import { Community } from './components/Community';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { StreamsPage } from './pages/StreamsPage';
+import { ChannelsPage } from './pages/ChannelsPage';
+import { SponsorPage } from './pages/SponsorPage';
+import { SupportPage } from './pages/SupportPage';
+
+const ScrollManager: React.FC = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white text-[#141C24]">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <FeaturedVideos />
-        <Creator />
-        <Milestones />
-        <Community />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <ScrollManager />
+      <div className="flex min-h-screen flex-col bg-white text-[#141C24]">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/streams" element={<StreamsPage />} />
+            <Route path="/channels" element={<ChannelsPage />} />
+            <Route path="/sponsor" element={<SponsorPage />} />
+            <Route path="/support" element={<SupportPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 };
 

@@ -6,7 +6,7 @@
   html {
     font-family: Inter, Manrope, system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 84px;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -18,6 +18,42 @@
     color: #141c24;
     overflow-x: hidden;
   }
+}
+
+/* Reusable light Khel Ko Kura background system */
+.kkk-bg-hero {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(18, 132, 135, 0.085) 0%, rgba(32, 221, 229, 0.03) 45%, rgba(255, 255, 255, 0) 75%),
+    linear-gradient(180deg, #f3fbfb 0%, #ffffff 68%, #f8fbfb 100%);
+  position: relative;
+}
+
+.kkk-bg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(125deg, rgba(18, 132, 135, 0.035) 1px, transparent 1px),
+    linear-gradient(55deg, rgba(0, 56, 147, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
+}
+
+.kkk-bg-mist {
+  background-color: #f6fafa;
+  background-image:
+    linear-gradient(180deg, #f2f9f9 0%, #f7f9fa 50%, #f4f9f9 100%),
+    linear-gradient(90deg, rgba(18, 132, 135, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px;
+}
+
+.kkk-bg-page {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, #f2f9f9 0%, #ffffff 340px, #ffffff 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

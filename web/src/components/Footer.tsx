@@ -1,28 +1,28 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 import { YOUTUBE_CONFIG } from '../config/youtube';
 import { NepalFlag } from './NepalFlag';
 
 const FOOTER_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#videos', label: 'Videos' },
-  { href: '#creator', label: 'Sagar Basnet' },
-  { href: '#journey', label: 'Journey' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/streams', label: 'Streams' },
+  { to: '/channels', label: 'Channels' },
+  { to: '/sponsor', label: 'Sponsor Us' },
+  { to: '/support', label: 'Support Us' },
 ];
 
 export const Footer: React.FC = () => {
   const activeSocials = BRAND_CONFIG.socialLinks.filter((s) => Boolean(s.url));
 
   return (
-    <footer className="border-t border-[#E3E7EC] bg-[#F6F7F9] text-[#141C24]">
+    <footer className="kkk-bg-mist border-t border-[#E3E7EC] text-[#141C24]">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="grid gap-8 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5 space-y-3">
-            <div className="inline-flex items-center gap-2.5">
+            <Link to="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/brand/kkk-mark-teal.png"
                 alt="Khel Ko Kura logo"
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
                   {YOUTUBE_CONFIG.CHANNEL_HANDLE}
                 </div>
               </div>
-            </div>
+            </Link>
             <p className="text-sm text-[#55606E]">{BRAND_CONFIG.tagline}</p>
             <a
               href={`mailto:${BRAND_CONFIG.email}`}
@@ -48,29 +48,37 @@ export const Footer: React.FC = () => {
             </a>
           </div>
 
-          {/* Links */}
+          {/* Pages */}
           <div className="md:col-span-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#75808E]">
-              Navigation
+              Explore
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
               {FOOTER_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-[#55606E] transition-colors hover:text-[#141C24]"
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-[#55606E] transition-colors hover:text-[#128487]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/#journey"
+                  className="text-[#55606E] transition-colors hover:text-[#128487]"
+                >
+                  Our Journey
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Subscribe & Expression */}
+          {/* Follow & Support */}
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#75808E]">
-              Follow
+              Connect
             </h3>
             <div className="flex flex-wrap gap-2">
               <a
@@ -81,6 +89,14 @@ export const Footer: React.FC = () => {
               >
                 Subscribe
                 <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={BRAND_CONFIG.kamauchaSupportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border border-[#128487]/35 bg-white px-3.5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-[#128487] hover:bg-[#ECF6F6]"
+              >
+                Support
               </a>
               {activeSocials
                 .filter((s) => s.id !== 'youtube')
@@ -110,7 +126,7 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Matching thin bottom Nepal ribbon */}
+      {/* Subtle matching bottom Nepal ribbon */}
       <div className="flex h-[3px] w-full" aria-hidden="true">
         <span className="w-1/2 bg-[#DC143C]" />
         <span className="w-1/2 bg-[#003893]" />

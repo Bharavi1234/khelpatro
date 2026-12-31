@@ -3,11 +3,11 @@ import { BRAND_CONFIG } from '../config/brand';
 
 export const Milestones: React.FC = () => {
   return (
-    <section id="journey" className="bg-white py-16 sm:py-22 lg:py-24">
+    <section id="journey" className="kkk-bg-mist border-y border-[#E3E7EC] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#003893]">
-            Subscriber Journey
+            Our Journey
           </p>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#141C24] sm:text-[38px]">
             Growing with every Nepali sports fan.
@@ -18,16 +18,18 @@ export const Milestones: React.FC = () => {
           </p>
         </div>
 
-        {/* Clean Horizontal Desktop / Vertical Mobile Timeline */}
+        {/* Simple Progress-Inspired Horizontal Timeline (Desktop) / Vertical (Mobile) */}
         <div className="relative mt-12">
-          {/* Desktop line */}
+          {/* Desktop baseline track with solid teal segment covering achieved milestones only */}
           <div
-            className="hidden md:block absolute left-0 right-0 top-[11px] h-px bg-[#E3E7EC]"
+            className="hidden md:block absolute left-0 right-0 top-[11px] h-[3px] rounded-full bg-[#DCE4E7]"
             aria-hidden="true"
-          />
-          {/* Mobile line */}
+          >
+            <div className="h-full w-2/3 rounded-full bg-[#128487]" />
+          </div>
+          {/* Mobile vertical track */}
           <div
-            className="md:hidden absolute bottom-2 left-[11px] top-2 w-px bg-[#E3E7EC]"
+            className="md:hidden absolute bottom-2 left-[11px] top-2 w-[2px] bg-[#DCE4E7]"
             aria-hidden="true"
           />
 
@@ -36,7 +38,6 @@ export const Milestones: React.FC = () => {
               const isUpcoming = m.status === 'upcoming';
               return (
                 <div key={m.value} className="relative pl-9 md:pl-0">
-                  {/* Node marker */}
                   <div
                     className={`absolute left-0 top-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 md:relative md:top-0 md:mb-6 ${
                       isUpcoming
@@ -54,8 +55,8 @@ export const Milestones: React.FC = () => {
                   <div
                     className={`rounded-lg border p-6 ${
                       isUpcoming
-                        ? 'border-[#DC143C]/30 bg-[#FFF8F9]'
-                        : 'border-[#E3E7EC] bg-[#F6F7F9]'
+                        ? 'border-[#DC143C]/30 bg-white'
+                        : 'border-[#E3E7EC] bg-white'
                     }`}
                   >
                     <p
@@ -66,14 +67,10 @@ export const Milestones: React.FC = () => {
                       {m.dateLabel}
                     </p>
                     <div className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[#141C24]">
-                      {m.value === '25,000'
-                        ? '25K'
-                        : m.value === '50,000'
-                          ? '50K'
-                          : '100K'}
+                      {m.shortValue}
                     </div>
                     <p className="mt-0.5 text-sm font-bold text-[#141C24]">
-                      {isUpcoming ? 'Coming Soon' : `${m.value} Subscribers`}
+                      {m.title}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#55606E]">
                       {m.description}

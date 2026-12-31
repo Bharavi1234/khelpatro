@@ -25,24 +25,22 @@ export const Creator: React.FC = () => {
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               ) : (
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-white p-8 text-center">
+                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-gradient-to-b from-[#F3FBFB] to-white p-8 text-center">
                   <img
                     src="/brand/kkk-mark-teal.png"
                     alt="Khel Ko Kura mark"
-                    className="h-20 w-auto object-contain"
+                    className="h-24 w-auto object-contain"
                   />
-                  <div className="mt-6 inline-flex items-center gap-2 rounded-md border border-[#E3E7EC] bg-[#F6F7F9] px-3.5 py-1.5 text-xs font-semibold text-[#55606E]">
-                    <Camera className="h-3.5 w-3.5 text-[#128487]" />
-                    Sagar Basnet Portrait
+                  <div className="mt-6 font-display text-xl font-extrabold text-[#141C24]">
+                    {BRAND_CONFIG.founder}
                   </div>
-                  <p className="mt-3 max-w-[250px] text-xs leading-relaxed text-[#75808E]">
-                    Save an official photo at{' '}
-                    <code className="font-semibold text-[#141C24]">
-                      public/brand/sagar-basnet.jpg
-                    </code>{' '}
-                    and set <code className="font-semibold text-[#141C24]">creatorPortraitUrl</code>{' '}
-                    in <code className="font-semibold text-[#141C24]">src/config/brand.ts</code>.
-                  </p>
+                  <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#128487]">
+                    {BRAND_CONFIG.displayName} · {YOUTUBE_CONFIG.CHANNEL_HANDLE}
+                  </div>
+                  <div className="mt-5 inline-flex items-center gap-1.5 rounded-md border border-[#E3E7EC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#55606E]">
+                    <Camera className="h-3.5 w-3.5 text-[#128487]" />
+                    Official Creator Photo Coming Soon
+                  </div>
                 </div>
               )}
               <div className="flex h-[3px] w-full" aria-hidden="true">
