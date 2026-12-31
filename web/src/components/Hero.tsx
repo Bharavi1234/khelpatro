@@ -15,8 +15,6 @@ export const Hero: React.FC = () => {
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="960" cy="320" r="240" stroke="#79D4E2" strokeWidth="1" strokeDasharray="6 8" />
-        <circle cx="960" cy="320" r="340" stroke="#263754" strokeWidth="1" />
         <line x1="0" y1="540" x2="1280" y2="120" stroke="#1B2E4F" strokeWidth="1" />
       </svg>
 

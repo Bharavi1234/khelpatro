@@ -41,17 +41,17 @@ export const FeaturedVideos: React.FC = () => {
   const gridVideos = feed.popularStreams.slice(0, 8);
 
   return (
-    <section id="popular-streams" className="bg-warm-textured border-b border-[#CBD5E1] py-20">
+    <section id="popular-streams" className="bg-slate-textured border-b border-[#263754] py-20">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#087F8C]">
               Official Channel &bull; {YOUTUBE_CONFIG.CHANNEL_HANDLE}
             </p>
-            <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-[#0B1528] sm:text-[44px] sm:leading-[1.05]">
+            <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-[#F8FAFC] sm:text-[44px] sm:leading-[1.05]">
               Popular Streams
             </h2>
-            <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-[#3E494A]">
+            <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-[#D8E3F6]">
               Watch cricket discussions, match-day watchalongs, and popular streams directly
               from Khel Ko Kura on YouTube.
             </p>
@@ -69,8 +69,8 @@ export const FeaturedVideos: React.FC = () => {
         </div>
 
         {feed.liveStream && (
-          <div className="mt-8 overflow-hidden rounded-lg border border-[#C81E3A]/40 bg-white shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CBD5E1] bg-[#FFF8F7] px-5 py-3">
+          <div className="mt-8 overflow-hidden rounded-lg border border-[#C81E3A]/40 bg-[#0B1528] shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263754] bg-[#1B1215] px-5 py-3">
               <div className="inline-flex items-center gap-2 font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C81E3A]">
                 <Radio className="h-4 w-4" />
                 <span>Live Now on {YOUTUBE_CONFIG.CHANNEL_HANDLE}</span>
@@ -79,7 +79,7 @@ export const FeaturedVideos: React.FC = () => {
                 href={getVideoWatchUrl(feed.liveStream.videoId)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-[#0B1528] hover:text-[#C81E3A]"
+                className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-[#F8FAFC] hover:text-[#FFB3B3]"
               >
                 Watch on YouTube
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -101,11 +101,11 @@ export const FeaturedVideos: React.FC = () => {
         {loading && (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#F8FAFC]">
-                <div className="aspect-video animate-pulse bg-[#DCE2EC]" />
+              <div key={i} className="overflow-hidden rounded-lg border border-[#263754] bg-[#13233F]">
+                <div className="aspect-video animate-pulse bg-[#263754]" />
                 <div className="space-y-2 p-4">
-                  <div className="h-4 w-4/5 animate-pulse rounded bg-[#DCE2EC]" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-[#DCE2EC]" />
+                  <div className="h-4 w-4/5 animate-pulse rounded bg-[#263754]" />
+                  <div className="h-3 w-1/2 animate-pulse rounded bg-[#263754]" />
                 </div>
               </div>
             ))}
@@ -120,7 +120,7 @@ export const FeaturedVideos: React.FC = () => {
                 href={getVideoWatchUrl(video.id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#087F8C]/50 hover:shadow-[0_12px_28px_rgba(11,21,40,0.10)]"
+                className="group flex flex-col overflow-hidden rounded-lg border border-[#263754] bg-[#13233F] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#087F8C]/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.25)]"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-[#0B1528]">
                   <img
@@ -136,10 +136,10 @@ export const FeaturedVideos: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  <h3 className="line-clamp-2 font-display text-[15px] leading-snug text-[#0B1528] group-hover:text-[#087F8C]">
+                  <h3 className="line-clamp-2 font-display text-[15px] leading-snug text-[#F8FAFC] group-hover:text-[#79D4E2]">
                     {video.title}
                   </h3>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 font-sans text-xs text-[#64748B]">
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 font-sans text-xs text-[#B8C5D9]">
                     <span className="truncate">
                       {typeof video.viewCount === 'number'
                         ? `${formatViewCount(video.viewCount)} views`
@@ -157,7 +157,7 @@ export const FeaturedVideos: React.FC = () => {
 
         {!loading && !hasApiVideos && (
           <div className="mt-10 space-y-6">
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#0B1528] shadow-lg">
+            <div className="overflow-hidden rounded-lg border border-[#263754] bg-[#0B1528] shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263754] bg-[#13233F] px-5 py-3.5">
                 <div className="flex items-center gap-3 text-[#F8FAFC]">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#C81E3A]" />
@@ -210,13 +210,13 @@ export const FeaturedVideos: React.FC = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-5 py-4 transition-all hover:border-[#087F8C] hover:bg-white"
+                  className="group flex items-center justify-between rounded-lg border border-[#263754] bg-[#13233F] px-5 py-4 transition-all hover:border-[#087F8C] hover:bg-[#13233F]"
                 >
                   <div>
-                    <div className="font-display text-sm uppercase tracking-tight text-[#0B1528] group-hover:text-[#087F8C]">
+                    <div className="font-display text-sm uppercase tracking-tight text-[#F8FAFC] group-hover:text-[#79D4E2]">
                       {item.title}
                     </div>
-                    <div className="mt-0.5 font-sans text-xs text-[#3E494A]">{item.desc}</div>
+                    <div className="mt-0.5 font-sans text-xs text-[#D8E3F6]">{item.desc}</div>
                   </div>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[#087F8C]" />
                 </a>

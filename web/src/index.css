@@ -14,13 +14,13 @@
   }
 
   body {
-    background-color: #eceef2;
-    color: #0b1528;
+    background-color: #0b1528;
+    color: #f8fafc;
     overflow-x: hidden;
   }
 }
 
-/* Stitch-inspired broadcast editorial background textures */
+/* Stitch-inspired broadcast editorial background textures (updated reference) */
 .bg-hero-broadcast {
   background-color: #0B1528;
   background-image:
@@ -28,32 +28,32 @@
     radial-gradient(circle at 18% 20%, rgba(200, 30, 58, 0.08) 0%, rgba(11, 21, 40, 0) 42%),
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
+      rgba(121, 212, 226, 0.035) 0px,
+      rgba(121, 212, 226, 0.035) 1px,
       transparent 1px,
       transparent 28px
     );
 }
 
-.bg-warm-textured {
-  background-color: #ECEEF2;
+.bg-slate-textured {
+  background-color: #101E36;
   background-image:
-    radial-gradient(rgba(11, 21, 40, 0.045) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(226, 232, 240, 0.25) 100%);
+    radial-gradient(rgba(121, 212, 226, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(19, 35, 63, 0.4) 0%, rgba(7, 16, 32, 0.4) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
-.bg-blue-grey-textured {
-  background-color: #E2E8F0;
+.bg-deep-steel-textured {
+  background-color: #13233F;
   background-image:
     repeating-linear-gradient(
       -35deg,
-      rgba(11, 21, 40, 0.025) 0px,
-      rgba(11, 21, 40, 0.025) 1px,
+      rgba(181, 198, 243, 0.035) 0px,
+      rgba(181, 198, 243, 0.035) 1px,
       transparent 1px,
       transparent 36px
     ),
-    radial-gradient(circle at 85% 15%, rgba(8, 127, 140, 0.07) 0%, transparent 50%);
+    radial-gradient(circle at 85% 15%, rgba(8, 127, 140, 0.10) 0%, transparent 50%);
 }
 
 .bg-navy-journey {
@@ -63,8 +63,8 @@
     radial-gradient(circle at 85% 80%, rgba(200, 30, 58, 0.10) 0%, transparent 45%),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.02) 0px,
-      rgba(255, 255, 255, 0.02) 1px,
+      rgba(121, 212, 226, 0.03) 0px,
+      rgba(121, 212, 226, 0.03) 1px,
       transparent 1px,
       transparent 32px
     );
@@ -74,32 +74,11 @@
   background: linear-gradient(90deg, #087F8C 0%, #102347 55%, #C81E3A 100%);
 }
 
-/* Back-compat mappings used by existing components */
-.kkk-bg-hero {
-  background-color: #0B1528;
-  background-image:
-    radial-gradient(circle at 76% 48%, rgba(20, 153, 168, 0.22) 0%, rgba(11, 21, 40, 0) 48%),
-    radial-gradient(circle at 18% 20%, rgba(200, 30, 58, 0.08) 0%, rgba(11, 21, 40, 0) 42%),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 28px);
-}
-
-.kkk-bg-mist {
-  background-color: #E2E8F0;
-  background-image:
-    repeating-linear-gradient(-35deg, rgba(11, 21, 40, 0.025) 0px, rgba(11, 21, 40, 0.025) 1px, transparent 1px, transparent 36px),
-    radial-gradient(circle at 85% 15%, rgba(8, 127, 140, 0.07) 0%, transparent 50%);
-}
-
-.kkk-bg-page {
-  background-color: #ECEEF2;
-  background-image:
-    radial-gradient(rgba(11, 21, 40, 0.04) 1px, transparent 1px),
-    linear-gradient(180deg, #F4F6F9 0%, #ECEEF2 100%);
-  background-size: 24px 24px, 100% 100%;
-}
+/* Back-compat mappings */
+.kkk-bg-hero { background-color: #0B1528; background-image: radial-gradient(circle at 76% 48%, rgba(20, 153, 168, 0.22) 0%, rgba(11, 21, 40, 0) 48%), radial-gradient(circle at 18% 20%, rgba(200, 30, 58, 0.08) 0%, rgba(11, 21, 40, 0) 42%), repeating-linear-gradient(-45deg, rgba(121, 212, 226, 0.035) 0px, rgba(121, 212, 226, 0.035) 1px, transparent 1px, transparent 28px); }
+.kkk-bg-mist { background-color: #101E36; background-image: radial-gradient(rgba(121, 212, 226, 0.05) 1px, transparent 1px), linear-gradient(180deg, rgba(19, 35, 63, 0.4) 0%, rgba(7, 16, 32, 0.4) 100%); background-size: 24px 24px, 100% 100%; }
+.kkk-bg-page { background-color: #101E36; background-image: radial-gradient(rgba(121, 212, 226, 0.05) 1px, transparent 1px), linear-gradient(180deg, rgba(19, 35, 63, 0.4) 0%, rgba(7, 16, 32, 0.4) 100%); background-size: 24px 24px, 100% 100%; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }

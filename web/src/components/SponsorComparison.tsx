@@ -10,20 +10,20 @@ export const SponsorComparison: React.FC = () => {
         return (
           <article
             key={placement.id}
-            className="flex h-full flex-col rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-7 shadow-sm sm:p-8"
+            className="flex h-full flex-col rounded-lg border border-[#263754] bg-[#13233F] p-7 shadow-sm sm:p-8"
           >
             <div className="flex items-center justify-between gap-3">
               <span
                 className={`rounded-full px-3 py-1 font-label text-[10px] font-semibold uppercase tracking-[0.1em] ${
-                  isOpening ? 'bg-[#E8EDF4] text-[#087F8C]' : 'bg-[#D9E2FF] text-[#102347]'
+                  isOpening ? 'bg-[#087F8C]/15 text-[#79D4E2]' : 'bg-[#D9E2FF]/10 text-[#B5C6F3]'
                 }`}
               >
                 {placement.badge}
               </span>
-              <span className="font-sans text-sm text-[#3E494A]">{placement.timingLabel}</span>
+              <span className="font-sans text-sm text-[#D8E3F6]">{placement.timingLabel}</span>
             </div>
 
-            <h3 className="mt-4 font-display text-2xl uppercase tracking-tight text-[#0B1528]">
+            <h3 className="mt-4 font-display text-2xl uppercase tracking-tight text-[#F8FAFC]">
               {isOpening ? 'Opening Sponsorship' : 'Mid-Video Sponsorship'}
             </h3>
             <p className="mt-2 font-sans text-sm leading-relaxed text-[#3E494A]">
@@ -32,13 +32,13 @@ export const SponsorComparison: React.FC = () => {
                 : 'A sponsored promotional segment in the middle of a video, connecting your brand with engaged viewers during the main content.'}
             </p>
 
-            <div className="mt-6 rounded-md border border-[#CBD5E1] bg-[#F4F6F9] p-4">
-              <div className="mb-2 flex items-center justify-between font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-[#64748B]">
+            <div className="mt-6 rounded-md border border-[#263754] bg-[#0B1528] p-4">
+              <div className="mb-2 flex items-center justify-between font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B8C5D9]">
                 <span>Start</span>
                 <span>Main Video</span>
                 <span>End</span>
               </div>
-              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#D6DFEB]">
+              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#263754]">
                 <div
                   className={`absolute top-0 h-full rounded-full ${
                     isOpening ? 'bg-[#087F8C]' : 'bg-[#102347]'
@@ -49,12 +49,12 @@ export const SponsorComparison: React.FC = () => {
                   }}
                 />
               </div>
-              <p className="mt-2 font-sans text-[11px] text-[#3E494A]">
+              <p className="mt-2 font-sans text-[11px] text-[#D8E3F6]">
                 Illustrative placement inside a Khel Ko Kura video
               </p>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-sm text-[#0B1528]">
+            <ul className="mt-5 space-y-2.5 text-sm text-[#F8FAFC]">
               {placement.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#087F8C]" />

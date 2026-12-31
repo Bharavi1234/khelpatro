@@ -21,7 +21,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-[#263754] bg-[#0B1528]/96 backdrop-blur-md"
+      className="sticky top-0 z-50 border-b border-[#DCE5EC] bg-white shadow-[0_1px_0_rgba(11,21,40,0.04)]"
       style={{ transform: 'translateZ(0)' }}
     >
       <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-6">
@@ -38,10 +38,10 @@ export const Navbar: React.FC = () => {
             />
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-display text-[17px] tracking-tight text-[#F8FAFC]">
+            <span className="font-display text-[17px] tracking-tight text-[#0B1528]">
               {BRAND_CONFIG.displayName}
             </span>
-            <span className="mt-1 font-label text-[11px] font-medium tracking-wide text-[#79D4E2]">
+            <span className="mt-1 font-label text-[11px] font-semibold tracking-wide text-[#087F8C]">
               {YOUTUBE_CONFIG.CHANNEL_HANDLE}
             </span>
           </div>
@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
             <a
               key={item.href}
               href={resolveHref(item.href)}
-              className="whitespace-nowrap font-sans text-[15px] text-[#D8E3F6] transition-colors duration-200 hover:text-[#FFFFFF]"
+              className="whitespace-nowrap font-sans text-[15px] font-medium text-[#1D3152] transition-colors duration-200 hover:text-[#087F8C]"
             >
               {item.label}
             </a>
@@ -74,7 +74,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-md border border-[#263754] bg-[#13233F] text-[#F8FAFC] hover:border-[#087F8C] lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-md border border-[#CBD5E1] bg-white text-[#1D3152] hover:border-[#087F8C] hover:text-[#087F8C] lg:hidden"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -83,14 +83,14 @@ export const Navbar: React.FC = () => {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#263754] bg-[#0B1528] px-5 pb-5 pt-3 lg:hidden">
-          <nav className="flex flex-col divide-y divide-[#263754]/70" aria-label="Mobile navigation">
+        <div className="border-t border-[#DCE5EC] bg-white px-5 pb-5 pt-3 lg:hidden">
+          <nav className="flex flex-col divide-y divide-[#E8EDF2]" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={resolveHref(item.href)}
                 onClick={() => setMobileOpen(false)}
-                className="py-3 text-sm font-medium text-[#D8E3F6] hover:text-white"
+                className="py-3 text-sm font-medium text-[#1D3152] hover:text-[#087F8C]"
               >
                 {item.label}
               </a>
