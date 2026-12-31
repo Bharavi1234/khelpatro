@@ -40,6 +40,7 @@ export const CREATOR_CHANNELS: CreatorChannel[] = [
     subscribeUrl: 'https://www.youtube.com/@KajiandKura?sub_confirmation=1',
     description:
       'Discussions, tournament reactions, and conversations with Nepali sports fans.',
+    logoUrl: '/brand/sagar-basnet.jpg',
     isPrimary: false,
     verified: true,
     enabled: true,
@@ -52,6 +53,7 @@ export const CREATOR_CHANNELS: CreatorChannel[] = [
     subscribeUrl: 'https://www.youtube.com/@Kaji_Ji?sub_confirmation=1',
     description:
       'Personal vlogs, behind-the-scenes moments, and stadium experiences from Sagar Basnet.',
+    logoUrl: '/brand/kaji-ji.jpg',
     isPrimary: false,
     verified: true,
     enabled: true,

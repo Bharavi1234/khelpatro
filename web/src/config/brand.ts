@@ -51,10 +51,9 @@ export const BRAND_CONFIG = {
   kamauchaSupportUrl: 'https://www.kamauchanepali.com/tip/kaji_ji/',
 
   /**
-   * Drop an official photo of Sagar Basnet into `public/brand/sagar-basnet.jpg`
-   * and set this to '/brand/sagar-basnet.jpg'.
+   * Official photograph of Sagar Basnet (creator & founder).
    */
-  creatorPortraitUrl: '',
+  creatorPortraitUrl: '/brand/sagar-basnet.jpg',
   aboutImageUrl: '/images/cricket-hero.jpg',
 
   socialLinks: [

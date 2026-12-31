@@ -75,14 +75,14 @@ export const Hero: React.FC = () => {
 
           {/* RIGHT COLUMN: Large Circular Contrasting Logo Container (~half hero) */}
           <div className="flex justify-center lg:col-span-6 lg:justify-end">
-            <div className="relative flex h-[270px] w-[270px] items-center justify-center rounded-full border border-[#E4E4DF] bg-white p-12 shadow-[0_18px_50px_rgba(20,28,36,0.07)] sm:h-[360px] sm:w-[360px] sm:p-16 lg:h-[420px] lg:w-[420px] lg:p-20">
+            <div className="relative flex h-[280px] w-[280px] items-center justify-center rounded-full border border-[#E4E4DF] bg-white p-10 shadow-[0_18px_50px_rgba(20,28,36,0.07)] sm:h-[360px] sm:w-[360px] sm:p-14 lg:h-[420px] lg:w-[420px] lg:p-16">
               {/* Outer faint hairline ring for editorial depth */}
               <div
                 className="pointer-events-none absolute -inset-3 rounded-full border border-[#141C24]/[0.06]"
                 aria-hidden="true"
               />
               <img
-                src="/brand/kkk-mark-teal.png"
+                src="/brand/kkk-logo-full.png"
                 alt="Khel Ko Kura Official Logo"
                 className="h-full w-full object-contain"
               />

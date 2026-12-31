@@ -10,13 +10,13 @@ export const Creator: React.FC = () => {
   return (
     <section
       id="creator"
-      className="border-y border-[#E3E7EC] bg-[#F6F7F9] py-16 sm:py-22 lg:py-24"
+      className="bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Prominent Creator Portrait */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-lg border border-[#E3E7EC] bg-white">
+            <div className="overflow-hidden rounded-xl border border-[#E5E5E1] bg-white shadow-[0_12px_32px_rgba(20,28,36,0.06)]">
               {BRAND_CONFIG.creatorPortraitUrl ? (
                 <img
                   src={BRAND_CONFIG.creatorPortraitUrl}

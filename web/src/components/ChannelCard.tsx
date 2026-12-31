@@ -18,12 +18,12 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
       }`}
     >
       <div className="flex items-start gap-4">
-        {/* Channel Logo / Monogram Avatar */}
+        {/* Channel Logo / Profile Image */}
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border ${
+          className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border ${
             isPrimary
-              ? 'border-[#128487]/30 bg-white p-2'
-              : 'border-[#E3E7EC] bg-[#F6F7F9]'
+              ? 'border-[#128487]/35 bg-white p-2.5 shadow-sm'
+              : 'border-[#E3E7EC] bg-[#F6F7F9] shadow-sm'
           }`}
         >
           {channel.logoUrl ? (
@@ -31,7 +31,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({ channel }) => {
               src={channel.logoUrl}
               alt={`${channel.name} logo`}
               loading="lazy"
-              className="h-full w-full object-contain"
+              className={`h-full w-full ${isPrimary ? 'object-contain' : 'object-cover object-top'}`}
             />
           ) : (
             <span className="font-display text-lg font-extrabold text-[#128487]">

@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, Heart, Mail } from 'lucide-react';
 import { Hero } from '../components/Hero';
 import { FeaturedVideos } from '../components/FeaturedVideos';
+import { Creator } from '../components/Creator';
 import { Milestones } from '../components/Milestones';
 import { ChannelCard } from '../components/ChannelCard';
 import { SponsorComparison } from '../components/SponsorComparison';
@@ -41,6 +42,9 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 3b. MEET SAGAR BASNET */}
+      <Creator />
 
       {/* 4. OUR JOURNEY (25K, 50K, special 100K Coming Soon ❤️) */}
       <Milestones />

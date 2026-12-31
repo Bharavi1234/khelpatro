@@ -114,9 +114,9 @@ export const FeaturedVideos: React.FC = () => {
           </div>
         )}
 
-        {/* Mode 1: Real YouTube Data API v3 Grid (6–8 popular videos ranked by actual view count) */}
+        {/* Mode 1: Real YouTube Data API v3 Grid (8 most popular videos ranked by actual view count, 2x4 grid on desktop) */}
         {!loading && hasApiVideos && (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {gridVideos.map((video) => (
               <a
                 key={video.id}
