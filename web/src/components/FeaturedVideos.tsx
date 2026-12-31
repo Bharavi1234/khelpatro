@@ -142,13 +142,15 @@ export const FeaturedVideos: React.FC = () => {
                   <h3 className="line-clamp-2 font-display text-sm font-bold leading-snug text-[#141C24] group-hover:text-[#128487]">
                     {video.title}
                   </h3>
-                  <div className="mt-auto flex items-center justify-between pt-3 text-xs text-[#75808E]">
-                    <span>
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-xs text-[#75808E]">
+                    <span className="truncate">
                       {typeof video.viewCount === 'number'
                         ? `${formatViewCount(video.viewCount)} views`
-                        : formatPublishDate(video.publishedAt)}
+                        : ''}
+                      {typeof video.viewCount === 'number' && video.publishedAt ? ' · ' : ''}
+                      {formatPublishDate(video.publishedAt)}
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#128487]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#128487]" />
                   </div>
                 </div>
               </a>
