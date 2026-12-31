@@ -1,40 +1,28 @@
-# KhelPatro Web Platform (खेलपात्रो)
+# KHEL KO KURA — Official Brand Website
 
-Responsive web version of the KhelPatro Nepali sports platform, built with **React**, **TypeScript**, **Tailwind CSS**, **Bikram Sambat (`nepali-date-converter`)**, and **Firebase**.
+Minimalist, editorial official website for **KHEL KO KURA** (`@Khelkokura`), a Nepali sports YouTube channel founded by **Sagar Basnet**.
 
-## Project Structure
-```
-web/
-├── public/images/          # Generated editorial Nepali sports photography
-├── src/
-│   ├── components/         # Navbar, Footer, MatchCard, NewsCard, SearchModal, NotificationDrawer, Badges, KhelPatroLogo
-│   ├── context/            # AppContext (NE/EN language, auth session, reactive CRUD store)
-│   ├── data/               # types.ts & clearly labeled demoData.ts
-│   ├── pages/              # HomePage, PatroPage, NewsPage, ArticleDetailPage, MatchCentrePage, AdminLoginPage, AdminDashboardPage
-│   ├── services/           # firebase.ts, authService.ts, dataService.ts, liveScoreAdapter.ts
-│   └── utils/              # bsCalendar.ts (Bikram Sambat ↔ AD conversion, Nepali numerals, NPT time), i18n.ts
-├── firestore.rules         # Production-grade RBAC security rules
-├── firestore.indexes.json  # Composite indexes for matches & news
-├── storage.rules           # Image upload security rules (<= 5MB, editors/admins only)
-├── firebase.json           # Hosting SPA rewrites & rules pointers
-└── .env.example            # Firebase & future live-score API environment variables
-```
+## Verified YouTube Channel Connection
+All YouTube links, subscribe buttons, playlists, and API queries read strictly from [`src/config/youtube.ts`](./src/config/youtube.ts):
 
-## Quick Start
+- **Channel:** `KHEL KO KURA` (`@Khelkokura`)
+- **Channel URL:** https://www.youtube.com/@Khelkokura
+- **Subscribe URL:** https://www.youtube.com/@Khelkokura?sub_confirmation=1
+- **Channel ID:** `UC14k2fWeVSd9xSspjJyTuNA`
+- **Uploads Playlist ID:** `UU14k2fWeVSd9xSspjJyTuNA`
+
+## Updating Content Easily
+- **Brand info, Sagar Basnet portrait, social URLs, milestones, email:** edit [`src/config/brand.ts`](./src/config/brand.ts)
+- **Creator portrait:** drop the official photo at `public/brand/sagar-basnet.jpg` and set `creatorPortraitUrl: '/brand/sagar-basnet.jpg'`
+- **Pinned featured video IDs:** add real `@Khelkokura` video IDs to `FEATURED_VIDEO_IDS` in [`src/config/youtube.ts`](./src/config/youtube.ts)
+- **Automatic latest videos + live stream detection:** add a domain-restricted public `VITE_YOUTUBE_API_KEY` in `.env.local` (or Vercel Environment Variables). When omitted, the site uses the official `@Khelkokura` uploads playlist embed (`UU14k2fWeVSd9xSspjJyTuNA`).
+
+## Local Development & Build
 ```bash
 npm install
 npm run dev
-```
-Runs out-of-the-box with clearly identified **Demonstration Data** (including a Demo Preview RBAC session inside `/admin`).
-
-## Connecting Firebase
-1. Copy `.env.example` to `.env.local` and fill in your Firebase project keys (`VITE_FIREBASE_*`).
-2. Create an initial `super_admin` document in Firestore at `users/{your_uid}` with `{ role: "super_admin", email: "...", displayName: "...", createdAt: <timestamp>, updatedAt: <timestamp> }`.
-3. Deploy rules and hosting:
-```bash
 npm run build
-npx firebase-tools deploy
 ```
 
-## External Live-Score Integration
-All external score feeds are strictly isolated behind `src/services/liveScoreAdapter.ts`. Implement `LiveScoreProvider` or set `VITE_LIVE_SCORE_API_URL` and `VITE_LIVE_SCORE_API_KEY` to stream live Cricket, Football, and Volleyball updates without touching UI components.
+## Deploy to Vercel
+Set **Root Directory** to `web`, Framework Preset to `Vite`, Build Command `npm run build`, Output Directory `dist`.

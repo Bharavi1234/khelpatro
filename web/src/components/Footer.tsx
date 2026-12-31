@@ -1,84 +1,119 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { CalendarDays, Home, Newspaper, ShieldCheck } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { UI_TEXT } from '../utils/i18n';
-import { KhelPatroLogo } from './KhelPatroLogo';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { BRAND_CONFIG } from '../config/brand';
+import { YOUTUBE_CONFIG } from '../config/youtube';
+import { NepalFlag } from './NepalFlag';
+
+const FOOTER_LINKS = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#videos', label: 'Videos' },
+  { href: '#creator', label: 'Sagar Basnet' },
+  { href: '#journey', label: 'Journey' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export const Footer: React.FC = () => {
-  const { lang } = useApp();
-  const location = useLocation();
-  if (location.pathname.startsWith('/admin')) return null;
+  const activeSocials = BRAND_CONFIG.socialLinks.filter((s) => Boolean(s.url));
 
   return (
-    <footer className="mt-12 border-t border-[#E2E7F0] bg-[#101D3B] text-white pb-20 md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <KhelPatroLogo inverted />
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-blue-100/75">
-              {lang === 'ne'
-                ? 'नेपाली खेलकुदको भरपर्दो पात्रो, प्रत्यक्ष स्कोर, खेल तालिका र समाचार पोर्टल।'
-                : "Nepal's trusted Bikram Sambat sports calendar, match centre, and editorial news platform."}
-            </p>
+    <footer className="border-t border-[#E3E7EC] bg-[#F6F7F9] text-[#141C24]">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="grid gap-8 md:grid-cols-12">
+          {/* Brand */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="inline-flex items-center gap-2.5">
+              <img
+                src="/brand/kkk-mark-teal.png"
+                alt="Khel Ko Kura logo"
+                className="h-8 w-auto"
+              />
+              <div>
+                <div className="inline-flex items-center gap-1.5 font-display text-sm font-extrabold tracking-tight text-[#141C24]">
+                  {BRAND_CONFIG.displayName}
+                  <NepalFlag className="h-3.5 w-auto" />
+                </div>
+                <div className="text-xs font-semibold text-[#128487]">
+                  {YOUTUBE_CONFIG.CHANNEL_HANDLE}
+                </div>
+              </div>
+            </div>
+            <p className="text-sm text-[#55606E]">{BRAND_CONFIG.tagline}</p>
+            <a
+              href={`mailto:${BRAND_CONFIG.email}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#141C24] hover:text-[#003893]"
+            >
+              <Mail className="h-4 w-4 text-[#128487]" />
+              {BRAND_CONFIG.email}
+            </a>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200/80">
-              {lang === 'ne' ? 'मुख्य खण्डहरू' : 'Navigation'}
+          {/* Links */}
+          <div className="md:col-span-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#75808E]">
+              Navigation
             </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link to="/" className="inline-flex items-center gap-2 text-blue-100/85 hover:text-white">
-                  <Home className="h-4 w-4 text-[#FF8587]" />
-                  {UI_TEXT.navHome[lang]}
-                </Link>
-              </li>
-              <li>
-                <Link to="/patro" className="inline-flex items-center gap-2 text-blue-100/85 hover:text-white">
-                  <CalendarDays className="h-4 w-4 text-[#FF8587]" />
-                  {UI_TEXT.navPatro[lang]}
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="inline-flex items-center gap-2 text-blue-100/85 hover:text-white">
-                  <Newspaper className="h-4 w-4 text-[#FF8587]" />
-                  {UI_TEXT.navNews[lang]}
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin" className="inline-flex items-center gap-2 text-blue-100/85 hover:text-white">
-                  <ShieldCheck className="h-4 w-4 text-[#FF8587]" />
-                  {UI_TEXT.navAdmin[lang]}
-                </Link>
-              </li>
+            <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[#55606E] transition-colors hover:text-[#141C24]"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-blue-200/80">
-              {lang === 'ne' ? 'खेलकुद जानकारी' : 'Coverage'}
+          {/* Subscribe & Expression */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#75808E]">
+              Follow
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-blue-100/75">
-              {lang === 'ne'
-                ? 'क्रिकेट, फुटबल र भलिबलका राष्ट्रिय तथा अन्तर्राष्ट्रिय प्रतियोगिताहरू नेपाल समय (NPT) अनुसार।'
-                : 'National and international Cricket, Football, and Volleyball fixtures scheduled accurately in Nepal Standard Time (NPT).'}
-            </p>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-blue-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {lang === 'ne' ? 'प्रदर्शनी तथ्याङ्क मोड सक्रिय' : 'Demo Data Preview Ready'}
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={YOUTUBE_CONFIG.SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md bg-[#DC143C] px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-white hover:bg-[#B81031]"
+              >
+                Subscribe
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              {activeSocials
+                .filter((s) => s.id !== 'youtube')
+                .map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#CBD2DA] bg-white px-3 py-2 text-xs font-semibold text-[#141C24] hover:border-[#128487]"
+                  >
+                    {social.label}
+                  </a>
+                ))}
             </div>
+            <p className="pt-1 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#003893]">
+              Jay Khel. <span className="text-[#DC143C]">Jay Nepal.</span>
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-blue-100/60">
-          <span>© 2083 BS / 2026 KhelPatro (खेलपात्रो). All rights reserved.</span>
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-[#E3E7EC] pt-5 text-xs text-[#75808E]">
+          <span>© 2026 Khel Ko Kura. All Rights Reserved.</span>
           <span>
-            {lang === 'ne'
-              ? 'बिक्रम संवत् र नेपाल समय (UTC+05:45) मा आधारित'
-              : 'Powered by accurate Bikram Sambat & Nepal Time (UTC+05:45)'}
+            YouTube Channel ID: <code className="text-[#55606E]">{YOUTUBE_CONFIG.CHANNEL_ID}</code>
           </span>
         </div>
+      </div>
+
+      {/* Matching thin bottom Nepal ribbon */}
+      <div className="flex h-[3px] w-full" aria-hidden="true">
+        <span className="w-1/2 bg-[#DC143C]" />
+        <span className="w-1/2 bg-[#003893]" />
       </div>
     </footer>
   );
