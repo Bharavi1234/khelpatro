@@ -14,18 +14,20 @@
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #faf9f7;
     color: #141c24;
     overflow-x: hidden;
   }
 }
 
-/* Reusable light Khel Ko Kura background system */
+/* Soft warm-white editorial background with very subtle neutral/cool contrast
+   so the original turquoise Khel Ko Kura logo stands out clearly */
 .kkk-bg-hero {
-  background-color: #ffffff;
+  background-color: #f8f7f4;
   background-image:
-    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(18, 132, 135, 0.085) 0%, rgba(32, 221, 229, 0.03) 45%, rgba(255, 255, 255, 0) 75%),
-    linear-gradient(180deg, #f3fbfb 0%, #ffffff 68%, #f8fbfb 100%);
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(20, 28, 36, 0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 85% 85%, rgba(0, 56, 147, 0.035) 0%, transparent 70%),
+    linear-gradient(180deg, #faf9f6 0%, #f3f4f6 100%);
   position: relative;
 }
 
@@ -34,26 +36,24 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(125deg, rgba(18, 132, 135, 0.035) 1px, transparent 1px),
-    linear-gradient(55deg, rgba(0, 56, 147, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
+  background-image: radial-gradient(rgba(20, 28, 36, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 90%);
 }
 
 .kkk-bg-mist {
-  background-color: #f6fafa;
+  background-color: #f5f5f3;
   background-image:
-    linear-gradient(180deg, #f2f9f9 0%, #f7f9fa 50%, #f4f9f9 100%),
-    linear-gradient(90deg, rgba(18, 132, 135, 0.022) 1px, transparent 1px);
+    linear-gradient(180deg, #f7f6f3 0%, #f1f3f5 100%),
+    linear-gradient(90deg, rgba(20, 28, 36, 0.018) 1px, transparent 1px);
   background-size: 100% 100%, 72px 72px;
 }
 
 .kkk-bg-page {
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(180deg, #f2f9f9 0%, #ffffff 340px, #ffffff 100%);
+  background-color: #faf9f7;
+  background-image: linear-gradient(180deg, #f3f4f6 0%, #faf9f7 320px, #faf9f7 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

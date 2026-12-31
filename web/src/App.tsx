@@ -29,7 +29,7 @@ export const App: React.FC = () => {
       <ScrollManager />
       <div className="flex min-h-screen flex-col bg-white text-[#141C24]">
         <Navbar />
-        <main className="flex-1">
+        <main className="relative z-0 flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/streams" element={<StreamsPage />} />
