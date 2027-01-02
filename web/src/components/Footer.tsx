@@ -73,12 +73,12 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="font-sans text-[#D8E3F6] transition-colors hover:text-[#79D4E2]"
+                  <Link
+                    to={link.href}
+                    className="font-sans text-[#D8E3F6] transition-colors hover:text-[#79D4E2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#79D4E2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071020]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

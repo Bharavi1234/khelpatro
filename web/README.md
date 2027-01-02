@@ -24,5 +24,15 @@ npm run dev
 npm run build
 ```
 
-## Deploy to Vercel
-Set **Root Directory** to `web`, Framework Preset to `Vite`, Build Command `npm run build`, Output Directory `dist`.
+## Deploy to Cloudflare (Workers + Static Assets)
+The site and API are served by the `khelpatro` Worker (`wrangler.jsonc`).
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+- **Static assets:** `dist/` is bound as `ASSETS`; `/api/*` runs the Worker first.
+- **YouTube API key (optional):** `npx wrangler secret put YOUTUBE_API_KEY` (never put it in frontend code).
+- **Chatbot AI:** uses the Workers AI binding `AI` declared in `wrangler.jsonc` (no API key/secret needed). Optional Worker variables: `CHAT_MODEL`, `CHAT_DAILY_AI_LIMIT`; optional KV binding `CHAT_KV` for durable daily counters. `POST /api/chat` stays fully server-side.
+- **Routing:** `/api/chat` and `/api/popular-streams` are handled by the Worker; SPA fallback is enabled for `/streams`, `/channels`, `/sponsor`, `/support`.

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Play, X } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
@@ -13,11 +13,29 @@ const NAV_ITEMS = [
   { href: '/#support', label: 'Support Us' },
 ];
 
-export const Navbar: React.FC = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { pathname } = useLocation();
+const MOBILE_NAV_ID = 'kkk-mobile-navigation';
+const MOBILE_MENU_BUTTON_ID = 'kkk-mobile-menu-button';
 
-  const resolveHref = (href: string) => (pathname === '/' ? href.replace('/', '') : href);
+export const Navbar: React.FC = () => {
+  const location = useLocation();
+  // Tie the mobile menu to the current history entry key, so any navigation
+  // (link click, browser back/forward, or a hash change) automatically closes
+  // it without a setState-in-effect cascade.
+  const [openMenuKey, setOpenMenuKey] = useState<string | null>(null);
+  const mobileOpen = openMenuKey === location.key;
+  const closeMobileMenu = () => setOpenMenuKey(null);
+
+  // Escape closes the mobile menu and returns focus to the menu button.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpenMenuKey(null);
+      document.getElementById(MOBILE_MENU_BUTTON_ID)?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header
@@ -49,13 +67,14 @@ export const Navbar: React.FC = () => {
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={resolveHref(item.href)}
-              className="whitespace-nowrap font-sans text-[15px] font-medium text-[#1D3152] transition-colors duration-200 hover:text-[#087F8C]"
+              to={item.href}
+              aria-current={location.hash === item.href.slice(1) ? 'location' : undefined}
+              className="whitespace-nowrap rounded-sm font-sans text-[15px] font-medium text-[#1D3152] transition-colors duration-200 hover:text-[#087F8C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F8C] focus-visible:ring-offset-2"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -72,11 +91,13 @@ export const Navbar: React.FC = () => {
         </div>
 
         <button
+          id={MOBILE_MENU_BUTTON_ID}
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => setOpenMenuKey((current) => (current === location.key ? null : location.key))}
           className="flex h-10 w-10 items-center justify-center rounded-md border border-[#CBD5E1] bg-white text-[#1D3152] hover:border-[#087F8C] hover:text-[#087F8C] lg:hidden"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
+          aria-controls={MOBILE_NAV_ID}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -84,16 +105,21 @@ export const Navbar: React.FC = () => {
 
       {mobileOpen && (
         <div className="border-t border-[#DCE5EC] bg-white px-5 pb-5 pt-3 lg:hidden">
-          <nav className="flex flex-col divide-y divide-[#E8EDF2]" aria-label="Mobile navigation">
+          <nav
+            id={MOBILE_NAV_ID}
+            className="flex flex-col divide-y divide-[#E8EDF2]"
+            aria-label="Mobile navigation"
+          >
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.href}
-                href={resolveHref(item.href)}
-                onClick={() => setMobileOpen(false)}
-                className="py-3 text-sm font-medium text-[#1D3152] hover:text-[#087F8C]"
+                to={item.href}
+                onClick={closeMobileMenu}
+                aria-current={location.hash === item.href.slice(1) ? 'location' : undefined}
+                className="rounded-sm py-3 text-sm font-medium text-[#1D3152] hover:text-[#087F8C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F8C] focus-visible:ring-offset-2"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

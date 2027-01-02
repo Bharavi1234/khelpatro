@@ -1,10 +1,14 @@
 /**
  * Cloudflare Worker entry for Khel Ko Kura.
+ * - Serves /api/chat (Khel Ko Kura Assistant: FAQ-first + Workers AI fallback)
  * - Serves /api/popular-streams (adapted from the Vercel serverless function)
  * - Serves static assets (Vite build) via the ASSETS binding for everything else
  */
 
-interface Env {
+import { handleChat } from './chatHandler';
+import type { ChatEnv } from './chatHandler';
+
+interface Env extends ChatEnv {
   ASSETS: Fetcher;
   YOUTUBE_API_KEY?: string;
   VITE_YOUTUBE_API_KEY?: string;
@@ -223,6 +227,10 @@ async function handlePopularStreams(request: Request, env: Env): Promise<Respons
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/chat') {
+      return handleChat(request, env);
+    }
 
     if (url.pathname === '/api/popular-streams') {
       return handlePopularStreams(request, env);

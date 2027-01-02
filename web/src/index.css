@@ -82,3 +82,145 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ============================================================
+   KHEL KO KURA ASSISTANT — CHAT WIDGET (additive styles only)
+   Brand: navy #0B1528 · turquoise #087F8C · warm off-white #FBF7F0
+   ============================================================ */
+
+.kkk-chat-launcher {
+  /* --kkk-dodge is set by the widget so the FAB never covers a player's controls. */
+  bottom: calc(max(1.05rem, env(safe-area-inset-bottom)) + var(--kkk-dodge, 0px));
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    visibility 0s linear 0.22s;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .kkk-chat-launcher {
+    bottom: calc(1.5rem + var(--kkk-dodge, 0px));
+  }
+}
+
+.kkk-chat-launcher[data-open='true'] {
+  opacity: 0;
+  transform: scale(0.82) translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform 0.2s ease,
+    opacity 0.18s ease,
+    visibility 0s linear 0.2s;
+}
+
+.kkk-chat-panel {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transform-origin: bottom right;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.3s;
+  will-change: opacity, transform;
+}
+
+.kkk-chat-panel[data-open='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 0.22s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.kkk-chat-msg {
+  animation: kkk-chat-msg-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kkk-chat-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kkk-chat-dot {
+  animation: kkk-chat-bounce 1.15s infinite ease-in-out;
+}
+
+@keyframes kkk-chat-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.kkk-chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 127, 140, 0.35) transparent;
+}
+
+.kkk-chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kkk-chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(8, 127, 140, 0.3);
+  border-radius: 999px;
+}
+
+.kkk-chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(8, 127, 140, 0.5);
+}
+
+.kkk-chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Horizontally scrolling suggestion chips: never show a scrollbar. */
+.kkk-chat-chips {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kkk-chat-chips::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.kkk-chat-range {
+  height: 4px;
+  cursor: pointer;
+}
+
+.kkk-chat-range:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kkk-chat-panel,
+  .kkk-chat-launcher,
+  .kkk-chat-msg,
+  .kkk-chat-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

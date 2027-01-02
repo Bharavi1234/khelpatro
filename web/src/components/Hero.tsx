@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import { Link } from 'react-router-dom';
 import { Heart, Play, Tv } from 'lucide-react';
 import { YOUTUBE_CONFIG } from '../config/youtube';
 import { NepalFlag } from './NepalFlag';
@@ -60,21 +61,21 @@ export const Hero: React.FC = () => {
                 Subscribe Us
               </a>
 
-              <a
-                href="#popular-streams"
+              <Link
+                to="/#popular-streams"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#087F8C] px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-200 hover:bg-[#1499A8]"
               >
                 <Tv className="h-4 w-4" />
                 Watch Our Videos
-              </a>
+              </Link>
 
-              <a
-                href="#support"
+              <Link
+                to="/#support"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#263754] bg-[#13233F] px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F8FAFC] transition-colors duration-200 hover:border-[#79D4E2]"
               >
                 <Heart className="h-4 w-4 text-[#FFB3B3]" />
                 Support Us
-              </a>
+              </Link>
             </div>
           </div>
 
